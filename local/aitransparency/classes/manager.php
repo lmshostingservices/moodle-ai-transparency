@@ -702,6 +702,7 @@ class manager {
      * @param string $itemtype
      * @param int $itemid
      * @param string $status submitted or draft
+     * @param int $userid the student, or 0 for all students on the item
      */
     public static function set_item_status(string $itemtype, int $itemid, string $status, int $userid = 0): void {
         global $DB;

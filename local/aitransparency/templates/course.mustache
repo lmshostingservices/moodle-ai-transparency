@@ -23,7 +23,7 @@
     {
         "actionurl": "#", "sesskey": "abc", "total": 1, "hasrows": true, "stated": 0, "missing": 1, "review": 0,
         "nodisclosure": 0, "openauto": 1, "openchoice": 0,
-        "rows": [{"cmid": 1, "name": "Assessment 1", "url": "#", "icon": "", "modname": "Assignment",
+        "rows": [{"cmid": 1, "name": "Assessment 1", "url": "#", "icon": "https://moodle.example/theme/image.php/boost/assign/1/monologo", "modname": "Assignment",
             "levelopts": [{"value": "", "label": "Not set", "selected": true}],
             "discopts": [{"value": "", "label": "Choose", "selected": true}], "toolopts": [],
             "status": "missing", "statuslabel": "Missing", "finding": "No AI wording", "canedit": true,
@@ -81,15 +81,15 @@
             </button>
         </div>
         <div class="lxa-bulk">
-            <label class="lxa-bulkitem">{{#str}}bulk_level, local_aitransparency{{/str}}
-                <select name="bulklevel" class="custom-select form-select">{{#bulklevels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/bulklevels}}</select>
+            <div class="lxa-bulkitem"><label for="lxa-{{uniqid}}-bulklevel" class="mb-0">{{#str}}bulk_level, local_aitransparency{{/str}}</label>
+                <select name="bulklevel" id="lxa-{{uniqid}}-bulklevel" class="custom-select form-select">{{#bulklevels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/bulklevels}}</select>
                 <button type="submit" name="action" value="applylevel" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}applytoall, local_aitransparency{{/str}}</button>
-            </label>
-            <label class="lxa-bulkitem">{{#str}}bulk_disclosure, local_aitransparency{{/str}}
-                <select name="bulkdisclosure" class="custom-select form-select">{{#bulktemplates}}<option value="{{value}}">{{label}}</option>{{/bulktemplates}}</select>
+            </div>
+            <div class="lxa-bulkitem"><label for="lxa-{{uniqid}}-bulkdisclosure" class="mb-0">{{#str}}bulk_disclosure, local_aitransparency{{/str}}</label>
+                <select name="bulkdisclosure" id="lxa-{{uniqid}}-bulkdisclosure" class="custom-select form-select">{{#bulktemplates}}<option value="{{value}}">{{label}}</option>{{/bulktemplates}}</select>
                 <select name="bulktool" class="custom-select form-select" aria-label="{{#str}}tool, local_aitransparency{{/str}}">{{#bulktools}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/bulktools}}</select>
                 <button type="submit" name="action" value="applydisclosure" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}applytoall, local_aitransparency{{/str}}</button>
-            </label>
+            </div>
         </div>
         <div class="table-responsive">
         <table class="table lxa-table mb-0">
