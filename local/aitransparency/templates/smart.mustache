@@ -1,0 +1,125 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_aitransparency/smart
+
+    AI-smart assessment check for one assessment.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "name": "Assessment 1", "activityurl": "#", "courseurl": "#",
+        "score": 3, "total": 9, "pct": 33, "band": "needswork", "bandlabel": "Needs work", "banddesc": "...",
+        "level": "Guided use", "opencount": 1, "hasopen": true, "blocktitle": "Using AI well in this task",
+        "items": [{"key": "process", "title": "Asks for the working", "why": "...", "tick": false, "cross": true,
+            "hidden": false, "evidence": "", "wording": "Submit your plan.", "lead": "Show your process:", "isrules": false}],
+        "preview": [{"lead": "Show your process:", "text": "Submit your plan."}], "undo": null
+    }
+}}
+<div class="local-aitransparency lxa-page lxa-smart">
+    <div class="lxa-pagehead">
+        <div class="lxa-grow">
+            <div class="lxa-eyebrow">{{#str}}smart_title, local_aitransparency{{/str}}</div>
+            <h2 class="lxa-h">{{name}}</h2>
+            <p class="lxa-muted mb-0">{{#str}}smart_intro, local_aitransparency{{/str}}</p>
+        </div>
+        <div class="lxa-headlinks">
+            {{#activityurl}}<a class="mds-link mds-link--primary" href="{{activityurl}}"><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-left"></i></span><span class="mds-link__label">{{#str}}back{{/str}}</span></a>{{/activityurl}}
+            <a class="mds-link mds-link--primary" href="{{courseurl}}"><span class="mds-link__label">{{#str}}coursepage, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>
+        </div>
+    </div>
+
+    {{#undo}}
+    <form method="post" action="{{actionurl}}" class="mds-alert alert mds-alert--warning alert-warning mds-alert--no-title lxa-alert-row">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="undo">
+        <input type="hidden" name="batch" value="{{batch}}">
+        <span class="mds-alert-icon-wrap" aria-hidden="true"><span class="mds-alert-icon"></span></span>
+        <div class="mds-alert-content">
+            <div class="mds-alert-text" role="status"><p class="mds-alert-message">{{#str}}undo_last, local_aitransparency{{/str}}</p></div>
+            <div class="mds-alert-actions"><button type="submit" class="mds-btn btn btn-outline-secondary mds-btn--size-md">{{#str}}undo, local_aitransparency{{/str}}</button></div>
+        </div>
+    </form>
+    {{/undo}}
+
+    <section class="lxa-card lxa-scorecard lxa-band-{{band}}">
+        <div class="lxa-ring" style="--lxa-pct: {{pct}};" role="img" aria-label="{{#str}}smart_score, local_aitransparency, { "score": {{score}}, "total": {{total}} }{{/str}}">
+            <span class="lxa-ringnum">{{score}}<small>/{{total}}</small></span>
+        </div>
+        <div class="lxa-grow">
+            <span class="mds-badge badge mds-badge--{{bandvariant}} mds-badge--subtle">{{bandlabel}}</span>
+            <span class="lxa-muted small ms-2 ml-2">{{level}}</span>
+            <p class="mb-0 mt-2">{{banddesc}}</p>
+        </div>
+        {{#hasopen}}
+        <form method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" name="action" value="addall" class="mds-btn btn btn-primary mds-btn--size-md">{{#str}}smart_addall, local_aitransparency, {{opencount}}{{/str}}</button>
+        </form>
+        {{/hasopen}}
+    </section>
+
+    <div class="lxa-smartgrid">
+        <form method="post" action="{{actionurl}}" class="lxa-card lxa-checklist">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <ul class="list-unstyled mb-0">
+            {{#items}}
+                <li class="lxa-check {{#tick}}is-tick{{/tick}}{{#cross}}is-cross{{/cross}}{{#hidden}}is-hidden{{/hidden}}">
+                    <span class="lxa-checkicon" aria-hidden="true">
+                        {{#tick}}<i class="fa fa-check"></i>{{/tick}}{{#cross}}<i class="fa fa-xmark fa-times"></i>{{/cross}}{{#hidden}}<i class="fa fa-minus"></i>{{/hidden}}
+                    </span>
+                    <div class="lxa-grow">
+                        <div class="lxa-checktitle">
+                            <span class="visually-hidden sr-only">{{#tick}}{{#str}}yes{{/str}}: {{/tick}}{{#cross}}{{#str}}no{{/str}}: {{/cross}}</span>{{title}}
+                        </div>
+                        <div class="lxa-muted small">{{why}}</div>
+                        {{#tick}}{{#evidence}}<div class="lxa-evidence small">{{#str}}smart_found, local_aitransparency, {{evidence}}{{/str}}</div>{{/evidence}}{{/tick}}
+                        {{#cross}}
+                            {{#isrules}}<a class="small" href="{{courseurl}}">{{#str}}smart_rules_fix, local_aitransparency{{/str}}</a>{{/isrules}}
+                            {{^isrules}}
+                            <div class="lxa-willadd">
+                                <div class="lxa-eyebrow">{{#str}}smart_willadd, local_aitransparency{{/str}}</div>
+                                <strong>{{lead}}</strong> {{wording}}
+                            </div>
+                            <div class="lxa-actions">
+                                <button type="submit" name="action" value="hide" formaction="{{actionurl}}&amp;key={{key}}" class="mds-btn btn btn-secondary mds-btn--size-sm">{{#str}}smart_hide, local_aitransparency{{/str}}</button>
+                                <button type="submit" name="action" value="add" formaction="{{actionurl}}&amp;key={{key}}" class="mds-btn btn btn-outline-primary mds-btn--size-sm">{{#str}}smart_addone, local_aitransparency{{/str}}</button>
+                            </div>
+                            {{/isrules}}
+                        {{/cross}}
+                        {{#hidden}}
+                            <div class="small lxa-muted">{{#str}}smart_hidden, local_aitransparency{{/str}} ·
+                                <button type="submit" name="action" value="restore" formaction="{{actionurl}}&amp;key={{key}}" class="btn btn-link btn-sm p-0 align-baseline">{{#str}}smart_restore, local_aitransparency{{/str}}</button>
+                            </div>
+                        {{/hidden}}
+                    </div>
+                </li>
+            {{/items}}
+            </ul>
+        </form>
+        <aside class="lxa-card lxa-studentpreview">
+            <div class="lxa-eyebrow">{{#str}}smart_preview, local_aitransparency{{/str}}</div>
+            {{#preview.0}}
+            <h4 class="h6 mt-2">{{blocktitle}}</h4>
+            <ul class="small ps-3 pl-3 mb-0">
+                {{#preview}}<li><strong>{{lead}}</strong> {{text}}</li>{{/preview}}
+            </ul>
+            {{/preview.0}}
+            {{^preview.0}}<p class="small lxa-muted mt-2 mb-0">{{#str}}smart_nothing, local_aitransparency{{/str}}</p>{{/preview.0}}
+            <p class="small lxa-muted mt-3 mb-0">{{#str}}smart_framework, local_aitransparency{{/str}}</p>
+        </aside>
+    </div>
+</div>

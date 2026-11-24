@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_aitransparency/results
+
+    Student voice poll results and the teacher's "You said, we did" response.
+
+    Example context (json):
+    {
+        "name": "Assessment 2", "count": 6, "enrolled": 20, "shown": true, "threshold": 5, "aboutrightpct": 50,
+        "clearpct": 80, "comfortcreate": 4.1, "level": [{"label": "About right", "count": 3, "pct": 50}],
+        "clear": [], "want": [], "haswant": false,
+        "actions": [{"value": "kept", "label": "Kept the rules", "template": "We kept the rules."}],
+        "defaultmessage": "We kept the rules.", "responses": [], "hasresponses": false,
+        "actionurl": "#", "sesskey": "x", "courseurl": "#", "editurl": "#"
+    }
+}}
+<div class="local-aitransparency lxa-page">
+    <div class="lxa-pagehead">
+        <div class="lxa-grow">
+            <h2 class="lxa-h">{{#str}}poll_results_title, local_aitransparency, {{name}}{{/str}}</h2>
+            <p class="lxa-muted mb-0">{{#str}}poll_results_intro, local_aitransparency, {{threshold}}{{/str}}</p>
+        </div>
+        <a class="mds-link mds-link--primary" href="{{editurl}}"><span class="mds-link__label">{{#str}}editsettings, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>
+    </div>
+    <div class="lxa-tiles">
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}responses, local_aitransparency{{/str}}</div><div class="lxa-stat">{{count}}</div><div class="lxa-muted">{{#str}}ofenrolled, local_aitransparency, {{enrolled}}{{/str}}</div></div>
+        {{#shown}}
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}poll_level_aboutright, local_aitransparency{{/str}}</div><div class="lxa-stat">{{aboutrightpct}}%</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}rulesclear, local_aitransparency{{/str}}</div><div class="lxa-stat">{{clearpct}}%</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}comfortteacher, local_aitransparency{{/str}}</div><div class="lxa-stat">{{comfortcreate}}<span class="lxa-statunit"> / 5</span></div></div>
+        {{/shown}}
+    </div>
+    {{^shown}}
+    <div class="lxa-card lxa-empty">{{#str}}poll_waiting, local_aitransparency, {{threshold}}{{/str}}</div>
+    {{/shown}}
+    <div class="lxa-two">
+        {{#shown}}
+        <section class="lxa-card">
+            <h3 class="lxa-subtitle">{{#str}}poll_q_level, local_aitransparency{{/str}}</h3>
+            {{#level}}<div class="lxa-barrow"><span>{{label}}</span><div class="lxa-track"><div class="lxa-fill" style="width: {{pct}}%"></div></div><span class="lxa-num">{{count}} · {{pct}}%</span></div>{{/level}}
+            <h3 class="lxa-subtitle mt-3">{{#str}}poll_q_clear, local_aitransparency{{/str}}</h3>
+            {{#clear}}<div class="lxa-barrow"><span>{{label}}</span><div class="lxa-track"><div class="lxa-fill" style="width: {{pct}}%"></div></div><span class="lxa-num">{{count}} · {{pct}}%</span></div>{{/clear}}
+            {{#haswant}}
+            <h3 class="lxa-subtitle mt-3">{{#str}}poll_want_title, local_aitransparency{{/str}}</h3>
+            {{#want}}<div class="lxa-barrow"><span>{{label}}</span><div class="lxa-track"><div class="lxa-fill" style="width: {{pct}}%"></div></div><span class="lxa-num">{{count}}</span></div>{{/want}}
+            {{/haswant}}
+        </section>
+        {{/shown}}
+        <section class="lxa-card">
+            <div class="lxa-eyebrow">{{#str}}yousaid, local_aitransparency{{/str}}</div>
+            <h3 class="lxa-subtitle">{{#str}}respond_title, local_aitransparency{{/str}}</h3>
+            <form method="post" action="{{actionurl}}" class="lxa-respond">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="respond">
+                <div class="lxa-choices">
+                {{#actions}}
+                    <div class="mds-choicebox-wrapper"><input type="radio" class="mds-choicebox-input" id="lxa-{{uniqid}}-respondaction-{{value}}" name="respondaction" value="{{value}}" data-template="{{template}}" required><label class="mds-choicebox" for="lxa-{{uniqid}}-respondaction-{{value}}"><span class="mds-choicebox-labels"><span class="mds-choicebox-label">{{label}}</span></span><span class="mds-choicebox-indicator" aria-hidden="true"></span></label></div>
+                {{/actions}}
+                </div>
+                <label for="lxa-message" class="mt-3 d-block fw-bold">{{#str}}respond_message, local_aitransparency{{/str}}</label>
+                <textarea id="lxa-message" name="message" rows="4" class="form-control" required>{{defaultmessage}}</textarea>
+                <p class="small lxa-muted mt-1">{{#str}}respond_help, local_aitransparency{{/str}}</p>
+                <button type="submit" class="mds-btn btn btn-primary mds-btn--size-md">{{#str}}publishresponse, local_aitransparency{{/str}}</button>
+            </form>
+            {{#hasresponses}}
+            <h3 class="lxa-subtitle mt-4">{{#str}}previousresponses, local_aitransparency{{/str}}</h3>
+            {{#responses}}<div class="lxa-response"><div class="lxa-eyebrow">{{date}}</div><span class="mds-badge badge mds-badge--info mds-badge--subtle">{{action}}</span><div>{{{message}}}</div></div>{{/responses}}
+            {{/hasresponses}}
+        </section>
+    </div>
+</div>
+{{#js}}
+document.querySelectorAll('.lxa-respond input[name="respondaction"]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        document.getElementById('lxa-message').value = radio.dataset.template;
+    });
+});
+{{/js}}

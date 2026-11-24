@@ -1,0 +1,156 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_aitransparency/course
+
+    One course page for AI levels, teacher disclosures and suggestions.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "total": 1, "hasrows": true, "stated": 0, "missing": 1, "review": 0,
+        "nodisclosure": 0, "openauto": 1, "openchoice": 0,
+        "rows": [{"cmid": 1, "name": "Assessment 1", "url": "#", "icon": "", "modname": "Assignment",
+            "levelopts": [{"value": "", "label": "Not set", "selected": true}],
+            "discopts": [{"value": "", "label": "Choose", "selected": true}], "toolopts": [],
+            "status": "missing", "statuslabel": "Missing", "finding": "No AI wording", "canedit": true,
+            "suggestion": {"id": 3, "text": "Set Restricted", "needschoice": false}, "preview": ""}]
+    }
+}}
+<div class="local-aitransparency lxa-page">
+    <div class="lxa-pagehead">
+        <div class="lxa-grow">
+            <h2 class="lxa-h">{{#str}}coursepage, local_aitransparency{{/str}}</h2>
+            <p class="lxa-muted mb-0">{{#str}}coursepage_intro, local_aitransparency{{/str}}</p>
+        </div>
+    </div>
+
+    <div class="lxa-tiles">
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}status_stated, local_aitransparency{{/str}}</div><div class="lxa-stat lxa-ok">{{stated}}</div><div class="lxa-muted">{{#str}}tile_stated, local_aitransparency, {{total}}{{/str}}</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}status_missing, local_aitransparency{{/str}}</div><div class="lxa-stat lxa-no">{{missing}}</div><div class="lxa-muted">{{#str}}tile_missing, local_aitransparency{{/str}}</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}tile_review_title, local_aitransparency{{/str}}</div><div class="lxa-stat lxa-warn">{{review}}</div><div class="lxa-muted">{{#str}}tile_review, local_aitransparency{{/str}}</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}status_nodisclosure, local_aitransparency{{/str}}</div><div class="lxa-stat">{{nodisclosure}}</div><div class="lxa-muted">{{#str}}tile_nodisclosure, local_aitransparency{{/str}}</div></div>
+    </div>
+
+    {{#undo}}
+    <form method="post" action="{{actionurl}}" class="mds-alert alert mds-alert--warning alert-warning mds-alert--no-title lxa-alert-row">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="undo">
+        <input type="hidden" name="batch" value="{{batch}}">
+        <span class="mds-alert-icon-wrap" aria-hidden="true"><span class="mds-alert-icon"></span></span>
+        <div class="mds-alert-content">
+            <div class="mds-alert-text" role="status"><p class="mds-alert-message">{{#str}}undo_info, local_aitransparency, { "items": {{items}}, "time": {{#quote}}{{time}}{{/quote}} }{{/str}}</p></div>
+            <div class="mds-alert-actions"><button type="submit" class="mds-btn btn btn-outline-secondary mds-btn--size-md">{{#str}}undo, local_aitransparency{{/str}}</button></div>
+        </div>
+    </form>
+    {{/undo}}
+
+    {{#hasrows}}
+    <form method="post" action="{{actionurl}}" class="lxa-card lxa-smartbar">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <span class="lxa-icon" aria-hidden="true"><i class="fa fa-lightbulb"></i></span>
+        <div class="lxa-grow">
+            <div class="lxa-eyebrow">{{#str}}smart_course_avg, local_aitransparency{{/str}}</div>
+            <div><strong>{{smartavg}}</strong> <span class="lxa-muted small">· {{#str}}smart_improveall_desc, local_aitransparency{{/str}}</span></div>
+        </div>
+        <button type="submit" name="action" value="smartall" class="mds-btn btn btn-primary mds-btn--size-md" {{^smartopen}}disabled{{/smartopen}}>{{#str}}smart_improveall, local_aitransparency{{/str}}</button>
+    </form>
+    <form method="post" action="{{actionurl}}" class="lxa-card lxa-tablecard">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button type="submit" name="action" value="save" class="d-none" tabindex="-1" aria-hidden="true"></button>
+        <div class="lxa-bar">
+            <div class="lxa-grow">
+                <strong>{{#str}}suggestions_ready, local_aitransparency, {{openauto}}{{/str}}</strong>
+                {{#openchoice}}<span class="lxa-muted"> · {{#str}}suggestions_choice, local_aitransparency, {{openchoice}}{{/str}}</span>{{/openchoice}}
+            </div>
+            <button type="submit" name="action" value="acceptall" class="mds-btn btn btn-primary mds-btn--size-md" {{^openauto}}disabled{{/openauto}}>
+                {{#str}}acceptall, local_aitransparency{{/str}}
+            </button>
+        </div>
+        <div class="lxa-bulk">
+            <label class="lxa-bulkitem">{{#str}}bulk_level, local_aitransparency{{/str}}
+                <select name="bulklevel" class="custom-select form-select">{{#bulklevels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/bulklevels}}</select>
+                <button type="submit" name="action" value="applylevel" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}applytoall, local_aitransparency{{/str}}</button>
+            </label>
+            <label class="lxa-bulkitem">{{#str}}bulk_disclosure, local_aitransparency{{/str}}
+                <select name="bulkdisclosure" class="custom-select form-select">{{#bulktemplates}}<option value="{{value}}">{{label}}</option>{{/bulktemplates}}</select>
+                <select name="bulktool" class="custom-select form-select" aria-label="{{#str}}tool, local_aitransparency{{/str}}">{{#bulktools}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/bulktools}}</select>
+                <button type="submit" name="action" value="applydisclosure" class="mds-btn btn btn-secondary mds-btn--size-md">{{#str}}applytoall, local_aitransparency{{/str}}</button>
+            </label>
+        </div>
+        <div class="table-responsive">
+        <table class="table lxa-table mb-0">
+            <thead><tr>
+                <th scope="col">{{#str}}assessment, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}studentlevel, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}teacherdisclosure, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}status, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}smart_short, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}suggestion, local_aitransparency{{/str}}</th>
+            </tr></thead>
+            <tbody>
+            {{#rows}}
+            <tr>
+                <td>
+                    <div class="lxa-name"><img src="{{icon}}" alt="" class="lxa-modicon" aria-hidden="true">
+                        <div><a href="{{url}}">{{name}}</a><div class="lxa-muted small">{{modname}}</div></div>
+                    </div>
+                    {{#preview}}<div class="lxa-preview small"><i class="fa fa-eye" aria-hidden="true"></i> {{preview}}</div>{{/preview}}
+                </td>
+                <td>
+                    <select name="level[{{cmid}}]" class="custom-select form-select" aria-label="{{#str}}studentlevel, local_aitransparency{{/str}}: {{name}}" {{^canedit}}disabled{{/canedit}}>
+                        {{#levelopts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/levelopts}}
+                    </select>
+                </td>
+                <td>
+                    <select name="disclosure[{{cmid}}]" class="custom-select form-select mb-1" aria-label="{{#str}}teacherdisclosure, local_aitransparency{{/str}}: {{name}}" {{^canedit}}disabled{{/canedit}}>
+                        {{#discopts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/discopts}}
+                    </select>
+                    <select name="tool[{{cmid}}]" class="custom-select form-select form-select-sm" aria-label="{{#str}}tool, local_aitransparency{{/str}}: {{name}}" {{^canedit}}disabled{{/canedit}}>
+                        {{#toolopts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/toolopts}}
+                    </select>
+                </td>
+                <td><span class="mds-badge badge mds-badge--{{statusvariant}} mds-badge--subtle">{{statuslabel}}</span><div class="small lxa-muted mt-1">{{{finding}}}</div></td>
+                <td class="lxa-smartcell">
+                    {{#smart}}<span class="mds-badge badge mds-badge--{{bandvariant}} mds-badge--subtle" title="{{bandlabel}}">{{label}}</span>
+                    <div class="mt-1"><a class="small" href="{{url}}">{{#str}}smart_improve, local_aitransparency{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a></div>{{/smart}}
+                </td>
+                <td>
+                    {{#suggestion}}
+                        <div class="small {{#needschoice}}lxa-warn{{/needschoice}}">{{text}}</div>
+                        {{^needschoice}}
+                        <div class="lxa-actions">
+                            <button type="submit" name="reject" value="{{id}}" class="mds-btn btn btn-secondary mds-btn--size-sm">{{#str}}reject, local_aitransparency{{/str}}</button>
+                            <button type="submit" name="accept" value="{{id}}" class="mds-btn btn btn-outline-primary mds-btn--size-sm">{{#str}}accept, local_aitransparency{{/str}}</button>
+                        </div>
+                        {{/needschoice}}
+                    {{/suggestion}}
+                    {{^suggestion}}<span class="small lxa-muted">{{#str}}nochanges, local_aitransparency{{/str}}</span>{{/suggestion}}
+                </td>
+            </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+        </div>
+        <div class="lxa-foot">
+            <button type="submit" name="action" value="save" class="mds-btn btn btn-primary mds-btn--size-md">{{#str}}saveall, local_aitransparency{{/str}}</button>
+        </div>
+    </form>
+    {{/hasrows}}
+    {{^hasrows}}
+    <div class="lxa-card lxa-empty">{{#str}}noassessments, local_aitransparency{{/str}}</div>
+    {{/hasrows}}
+</div>

@@ -1,0 +1,149 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_aitransparency/card
+
+    AI in this assessment card shown on activity pages.
+
+    Example context (json):
+    {
+        "cmid": 12, "level": "guided", "levellabel": "Guided use", "leveldesc": "Use GenAI only as listed.",
+        "showlists": true, "allowed": [{"label": "Brainstorming ideas"}], "notallowed": [{"label": "Drafting text"}],
+        "hasnotallowed": true, "teacher": [{"text": "Your teacher did not use AI to create this assessment."}],
+        "declrequired": true, "guideurl": "https://canberra.libguides.com/genai", "canvote": false, "voted": false,
+        "isteacher": false
+    }
+}}
+<section id="local-aitransparency-card" class="local-aitransparency lxa-card mb-4" aria-labelledby="lxa-card-title-{{cmid}}">
+    <div class="lxa-card-head">
+        <span class="lxa-icon" aria-hidden="true"><i class="fa fa-shield-halved"></i></span>
+        <div class="lxa-grow">
+            <div class="lxa-eyebrow">{{#str}}pluginname, local_aitransparency{{/str}}</div>
+            <h3 class="lxa-title" id="lxa-card-title-{{cmid}}">{{#str}}card_title, local_aitransparency{{/str}}</h3>
+        </div>
+        <span class="mds-badge badge mds-badge--{{levelvariant}} mds-badge--subtle lxa-level">{{levellabel}}</span>
+    </div>
+    <div class="lxa-card-body">
+        <p class="lxa-lead">{{leveldesc}}</p>
+        {{#showlists}}
+        <div class="lxa-lists">
+            <div>
+                <h4 class="lxa-listtitle lxa-ok">{{#str}}allowed, local_aitransparency{{/str}}</h4>
+                <ul class="lxa-chips">
+                    {{#allowed}}<li><span class="mds-badge badge mds-badge--success mds-badge--has-icon mds-badge--subtle mds-badge--pill"><i class="fa fa-check" aria-hidden="true"></i>{{label}}</span></li>{{/allowed}}
+                </ul>
+            </div>
+            {{#hasnotallowed}}
+            <div>
+                <h4 class="lxa-listtitle lxa-no">{{#str}}notallowed, local_aitransparency{{/str}}</h4>
+                <ul class="lxa-chips">
+                    {{#notallowed}}<li><span class="mds-badge badge mds-badge--danger mds-badge--has-icon mds-badge--subtle mds-badge--pill"><i class="fa fa-xmark" aria-hidden="true"></i>{{label}}</span></li>{{/notallowed}}
+                </ul>
+            </div>
+            {{/hasnotallowed}}
+        </div>
+        {{/showlists}}
+        <h4 class="lxa-subtitle">{{#str}}card_teacher, local_aitransparency{{/str}}</h4>
+        <ul class="lxa-teacher">
+            {{#teacher}}<li>{{text}}</li>{{/teacher}}
+            {{^teacher}}<li>{{#str}}teacher_notstated, local_aitransparency{{/str}}</li>{{/teacher}}
+        </ul>
+        {{#response}}
+        <div class="lxa-response">
+            <div class="lxa-eyebrow">{{#str}}yousaid, local_aitransparency{{/str}} · {{date}}</div>
+            <span class="mds-badge badge mds-badge--info mds-badge--subtle">{{action}}</span>
+            <div>{{{message}}}</div>
+        </div>
+        {{/response}}
+        {{#declrequired}}
+        <div class="mds-alert alert mds-alert--info alert-info mds-alert--no-title lxa-alert-row">
+            <span class="mds-alert-icon-wrap" aria-hidden="true"><span class="mds-alert-icon"></span></span>
+            <div class="mds-alert-content">
+                <div class="mds-alert-text" role="status"><p class="mds-alert-message">{{#str}}card_declare, local_aitransparency{{/str}}
+                    <a href="{{guideurl}}" target="_blank" rel="noopener">{{#str}}card_guide, local_aitransparency{{/str}}</a></p></div>
+            </div>
+        </div>
+        {{#declareurl}}
+        {{#declared}}
+        <div class="mds-alert alert mds-alert--success alert-success mds-alert--no-title lxa-alert-row">
+            <span class="mds-alert-icon-wrap" aria-hidden="true"><span class="mds-alert-icon"></span></span>
+            <div class="mds-alert-content">
+                <div class="mds-alert-text" role="status"><p class="mds-alert-message">{{#str}}declare_done, local_aitransparency, {{declared}}{{/str}}</p></div>
+                <div class="mds-alert-actions"><a class="mds-btn btn btn-outline-secondary mds-btn--size-md" href="{{declareurl}}">{{#str}}declare_edit, local_aitransparency{{/str}}</a></div>
+            </div>
+        </div>
+        {{/declared}}
+        {{^declared}}
+        <div class="mds-alert alert mds-alert--warning alert-warning mds-alert--no-title lxa-alert-row">
+            <span class="mds-alert-icon-wrap" aria-hidden="true"><span class="mds-alert-icon"></span></span>
+            <div class="mds-alert-content">
+                <div class="mds-alert-text" role="status"><p class="mds-alert-message">{{#str}}declare_prompt, local_aitransparency{{/str}}</p></div>
+                <div class="mds-alert-actions"><a class="mds-btn btn btn-outline-secondary mds-btn--size-md" href="{{declareurl}}">{{#str}}declare_title, local_aitransparency{{/str}}</a></div>
+            </div>
+        </div>
+        {{/declared}}
+        {{/declareurl}}
+        {{/declrequired}}
+        {{#canvote}}
+        <details class="lxa-poll">
+            <summary>{{#str}}poll_title, local_aitransparency{{/str}} <span class="lxa-muted">{{#str}}poll_anon, local_aitransparency, {{threshold}}{{/str}}</span></summary>
+            <form method="post" action="{{pollurl}}" class="lxa-pollform">
+                <input type="hidden" name="cmid" value="{{cmid}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="vote">
+                <fieldset><legend>{{#str}}poll_q_level, local_aitransparency{{/str}}</legend>
+                    <div class="lxa-choices">{{#levelopts}}<div class="mds-choicebox-wrapper"><input type="radio" class="mds-choicebox-input" id="lxa-{{uniqid}}-level-{{value}}" name="level" value="{{value}}" required><label class="mds-choicebox" for="lxa-{{uniqid}}-level-{{value}}"><span class="mds-choicebox-labels"><span class="mds-choicebox-label">{{label}}</span></span><span class="mds-choicebox-indicator" aria-hidden="true"></span></label></div>{{/levelopts}}</div>
+                </fieldset>
+                <fieldset><legend>{{#str}}poll_q_comfortcreate, local_aitransparency{{/str}}</legend>
+                    <div class="lxa-scale">{{#scale}}<div class="mds-radio form-check"><div class="mds-radio-input-wrapper"><input class="mds-radio-input form-check-input" type="radio" id="lxa-{{uniqid}}-comfortcreate-{{value}}" name="comfortcreate" value="{{value}}"></div><label class="mds-radio-label form-check-label" for="lxa-{{uniqid}}-comfortcreate-{{value}}">{{value}}</label></div>{{/scale}}</div>
+                    <div class="lxa-scalelabels"><span>{{#str}}poll_scale_low, local_aitransparency{{/str}}</span><span>{{#str}}poll_scale_high, local_aitransparency{{/str}}</span></div>
+                </fieldset>
+                {{#markingused}}
+                <fieldset><legend>{{#str}}poll_q_comfortmarking, local_aitransparency{{/str}}</legend>
+                    <div class="lxa-scale">{{#scale}}<div class="mds-radio form-check"><div class="mds-radio-input-wrapper"><input class="mds-radio-input form-check-input" type="radio" id="lxa-{{uniqid}}-comfortmarking-{{value}}" name="comfortmarking" value="{{value}}"></div><label class="mds-radio-label form-check-label" for="lxa-{{uniqid}}-comfortmarking-{{value}}">{{value}}</label></div>{{/scale}}</div>
+                </fieldset>
+                {{/markingused}}
+                <fieldset><legend>{{#str}}poll_q_clear, local_aitransparency{{/str}}</legend>
+                    <div class="lxa-radios">{{#clearopts}}<div class="mds-radio form-check"><div class="mds-radio-input-wrapper"><input class="mds-radio-input form-check-input" type="radio" id="lxa-{{uniqid}}-clear-{{value}}" name="clear" value="{{value}}"></div><label class="mds-radio-label form-check-label" for="lxa-{{uniqid}}-clear-{{value}}">{{label}}</label></div>{{/clearopts}}</div>
+                </fieldset>
+                {{#haswant}}
+                <fieldset><legend>{{#str}}poll_q_want, local_aitransparency{{/str}}</legend>
+                    <div class="lxa-checks">{{#want}}<div class="mds-checkbox form-check"><div class="mds-checkbox-input-wrapper"><input class="mds-checkbox-input form-check-input" type="checkbox" id="lxa-{{uniqid}}-want-{{value}}" name="want[]" value="{{value}}"></div><label class="mds-checkbox-label form-check-label" for="lxa-{{uniqid}}-want-{{value}}"><span class="mds-checkbox-label-text">{{label}}</span></label></div>{{/want}}</div>
+                </fieldset>
+                {{/haswant}}
+                <button type="submit" class="mds-btn btn btn-primary mds-btn--size-md">{{#str}}poll_send, local_aitransparency{{/str}}</button>
+            </form>
+        </details>
+        {{/canvote}}
+        {{#voted}}<p class="lxa-muted"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}poll_thanks, local_aitransparency{{/str}}</p>{{/voted}}
+        {{#isteacher}}
+        {{#smart}}
+        <div class="lxa-smartnudge lxa-band-{{band}}">
+            <span class="mds-badge badge mds-badge--{{bandvariant}} mds-badge--subtle">{{bandlabel}}</span>
+            <span class="lxa-grow small">{{label}}</span>
+            <a class="mds-btn btn btn-outline-primary mds-btn--size-md" href="{{url}}">{{#str}}smart_improve, local_aitransparency{{/str}}</a>
+        </div>
+        {{/smart}}
+        <div class="lxa-teacherlinks">
+            {{#declarationsurl}}<a class="mds-link mds-link--primary" href="{{declarationsurl}}"><span class="mds-link__label">{{#str}}declarations, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>{{/declarationsurl}}
+            <a class="mds-link mds-link--primary" href="{{resultsurl}}"><span class="mds-link__label">{{#str}}poll_results, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>
+            <a class="mds-link mds-link--primary" href="{{courseurl}}"><span class="mds-link__label">{{#str}}coursepage, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>
+            <a class="mds-link mds-link--primary" href="{{editurl}}"><span class="mds-link__label">{{#str}}editsettings, local_aitransparency{{/str}}</span><span class="mds-link__icon" aria-hidden="true"><i class="fa fa-arrow-right"></i></span></a>
+        </div>
+        {{/isteacher}}
+    </div>
+</section>

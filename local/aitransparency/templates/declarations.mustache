@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_aitransparency/declarations
+
+    Every student's AI declaration for one assessment.
+
+    Example context (json):
+    {
+        "name": "Weekly quiz 4", "total": 2, "declared": 1, "noai": 0, "outside": 1, "hasrows": true, "csvurl": "#",
+        "rows": [{"id": 3, "name": "Mia Nguyen", "picture": "", "badge": "<span>AI</span>", "date": "11/12/26", "detail": "<p>...</p>"}]
+    }
+}}
+<div class="local-aitransparency lxa-page">
+    <div class="lxa-pagehead">
+        <div class="lxa-grow">
+            <div class="lxa-eyebrow">{{#str}}declarations, local_aitransparency{{/str}}</div>
+            <h2 class="lxa-h">{{name}}</h2>
+        </div>
+        <a class="mds-btn btn btn-secondary mds-btn--size-md align-self-start" href="{{csvurl}}"><i class="fa fa-download" aria-hidden="true"></i> {{#str}}export_csv, local_aitransparency{{/str}}</a>
+    </div>
+    <div class="lxa-tiles">
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}declared, local_aitransparency{{/str}}</div><div class="lxa-stat">{{declared}}</div><div class="lxa-muted">{{#str}}ofenrolled, local_aitransparency, {{total}}{{/str}}</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}badge_noai, local_aitransparency{{/str}}</div><div class="lxa-stat">{{noai}}</div></div>
+        <div class="lxa-tile"><div class="lxa-eyebrow">{{#str}}outsiderules, local_aitransparency{{/str}}</div><div class="lxa-stat lxa-no">{{outside}}</div><div class="lxa-muted">{{#str}}outside_hint, local_aitransparency{{/str}}</div></div>
+    </div>
+    {{#hasrows}}
+    <div class="lxa-card lxa-tablecard">
+        <div class="table-responsive">
+        <table class="table lxa-table lxa-decltable mb-0">
+            <caption class="visually-hidden sr-only">{{#str}}declarations, local_aitransparency{{/str}}: {{name}}</caption>
+            <thead><tr>
+                <th scope="col">{{#str}}student, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}declaration, local_aitransparency{{/str}}</th>
+                <th scope="col">{{#str}}date{{/str}}</th>
+            </tr></thead>
+            <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row" class="fw-normal font-weight-normal"><div class="lxa-name">{{{picture}}} <span>{{name}}</span></div></th>
+                <td>{{{badge}}}
+                    {{#detail}}<details class="mt-2"><summary>{{#str}}showdetail, local_aitransparency{{/str}}</summary><div class="mt-2">{{{detail}}}</div></details>{{/detail}}
+                </td>
+                <td class="small lxa-muted">{{date}}</td>
+            </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+        </div>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}<div class="lxa-card lxa-empty">{{#str}}nostudents, local_aitransparency{{/str}}</div>{{/hasrows}}
+</div>
