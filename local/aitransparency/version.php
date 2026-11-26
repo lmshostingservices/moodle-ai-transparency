@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_aitransparency';
-$plugin->version   = 2026112600;
+$plugin->version   = 2026112602;
 $plugin->requires  = 2024100700; // Moodle 4.5 LTS.
 $plugin->supported = [405, 503];
-$plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.3.1';
+$plugin->maturity  = MATURITY_STABLE;
+$plugin->release   = '1.0.0';

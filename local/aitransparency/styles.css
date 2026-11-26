@@ -16,7 +16,8 @@
     src: url([[font:local_aitransparency|noto-sans-latin-700-normal.woff2]]) format('woff2'); }
 
 /* MDS design tokens (light), scoped. */
-.local-aitransparency, .aitp-badge {
+.local-aitransparency, .aitp-badge,
+[id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_'] {
   --mds-typography-line-height-paragraph-lg: 2.5rem;
   --mds-typography-line-height-paragraph-base: 1.5rem;
   --mds-typography-line-height-paragraph-sm: 1.0875rem;
@@ -1422,7 +1423,8 @@
    Dark: data-bs-theme="dark" (Bootstrap / Moodle 5.3 Boost) or class "mds-dark". */
 
 /* 1. Foundation tokens (light) */
-.local-aitransparency, .aitp-badge {
+.local-aitransparency, .aitp-badge,
+[id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_'] {
   --mds-bg-surface-default: #ffffff;
   --mds-bg-surface-subtle: #f7f8fa;
   --mds-bg-surface-strong: #eef0f3;
@@ -1458,7 +1460,8 @@
 }
 
 /* 2. Dark mode (MDS has no dark tokens yet: remap semantics) */
-[data-bs-theme='dark'] .local-aitransparency, [data-bs-theme='dark'] .aitp-badge {
+[data-bs-theme='dark'] .local-aitransparency, [data-bs-theme='dark'] .aitp-badge,
+[data-bs-theme='dark'] [id^='fitem_id_aidecl_'], [data-bs-theme='dark'] [id^='fgroup_id_aidecl_'], [data-bs-theme='dark'] [id^='fitem_id_aitp_'], [data-bs-theme='dark'] [id^='fgroup_id_aitp_'] {
   --lx-page: #0e1115;
   --mds-bg-surface-default: #161a1f;
   --mds-bg-surface-subtle: #1c2127;
@@ -1680,7 +1683,8 @@
 .local-aitransparency.mds-dark .mds-switch-input:checked + .mds-switch-control .mds-switch-thumb { background-color: #ffffff; }
 
 @media (prefers-reduced-motion: reduce) {
-  .local-aitransparency *, .local-aitransparency *::before, .local-aitransparency *::after { animation: none !important; transition: none !important; }
+  .local-aitransparency *, .local-aitransparency *::before, .local-aitransparency *::after,
+  :is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) *, :is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) *::before, :is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) *::after { animation: none !important; transition: none !important; }
 }
 
 /* ==========================================================================
@@ -1875,9 +1879,38 @@
 
 /* WCAG AA fixes for dark mode: white text on the primary fill reaches 5:1, and subtle badge fills are opaque so
    they read the same on any table or card background. */
-[data-bs-theme='dark'] .local-aitransparency, [data-bs-theme='dark'] .aitp-badge {
+[data-bs-theme='dark'] .local-aitransparency, [data-bs-theme='dark'] .aitp-badge,
+[data-bs-theme='dark'] [id^='fitem_id_aidecl_'], [data-bs-theme='dark'] [id^='fgroup_id_aidecl_'], [data-bs-theme='dark'] [id^='fitem_id_aitp_'], [data-bs-theme='dark'] [id^='fgroup_id_aitp_'] {
     --mds-bg-interactive-primary-default: #2a72b5; --mds-bg-interactive-primary-hover: #2f78ba; --mds-bg-interactive-primary-active: #1f68ab;
     --mds-bg-feedback-primary-default: #2a72b5;
     --mds-bg-feedback-success-subtle: #26352c; --mds-bg-feedback-danger-subtle: #3e1f1f; --mds-bg-feedback-warning-subtle: #423728;
     --mds-bg-feedback-primary-subtle: #1e3042; --mds-bg-feedback-info-subtle: #1c363e; }
 .local-aitransparency .mds-alert.alert a:not(.mds-btn) { color: var(--mds-text-link-primary-default); }
+
+/* Moodle form fields added by these plugins (activity settings, assignment declaration, quiz pledge) render with core
+   markup. Give them MDS field and checkbox styling with the premium layer, scoped to our own fields only. */
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control) {
+    min-height: 42px; border-radius: var(--lx-radius-control); border-color: var(--mds-border-interactive-secondary-default);
+    background-color: var(--mds-bg-surface-default); color: var(--mds-text-default); box-shadow: var(--lx-shadow-xs);
+    transition: border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control):hover:not(:disabled):not(:focus) {
+    border-color: var(--mds-border-interactive-secondary-hover); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control):focus {
+    outline: none; border-color: var(--mds-border-interactive-primary-default); box-shadow: var(--lx-ring); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control).is-invalid { border-color: var(--mds-border-interactive-danger-default); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control).is-invalid:focus { box-shadow: var(--lx-ring-danger); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.form-select, .custom-select, .form-control)::placeholder { color: var(--mds-text-muted); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input {
+    border-color: var(--mds-border-interactive-secondary-default); box-shadow: var(--lx-shadow-xs);
+    accent-color: var(--mds-bg-interactive-primary-default);
+    transition: background-color var(--lx-fast) var(--lx-ease), border-color var(--lx-fast) var(--lx-ease), box-shadow var(--lx-fast) var(--lx-ease); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input[type='checkbox'] { border-radius: 5px; }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input:hover:not(:disabled) { border-color: var(--mds-bg-interactive-primary-default); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input:checked { background-color: var(--mds-bg-interactive-primary-default); border-color: var(--mds-bg-interactive-primary-default); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input:focus-visible, :is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input:focus {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default); outline-offset: 1px; box-shadow: var(--lx-ring); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-check-input.is-invalid:focus { outline-color: var(--mds-focus-danger); box-shadow: var(--lx-ring-danger); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) :is(.col-form-label, .form-check-label, label) { color: var(--mds-text-default); }
+:is([id^='fitem_id_aidecl_'], [id^='fgroup_id_aidecl_'], [id^='fitem_id_aitp_'], [id^='fgroup_id_aitp_']) .form-autocomplete-selection :is(.badge, [role='option']) {
+    border-radius: var(--mds-border-radius-pill); background-color: var(--mds-bg-feedback-primary-subtle);
+    color: var(--mds-text-feedback-primary); font-weight: var(--mds-font-weight-medium); box-shadow: none; }
