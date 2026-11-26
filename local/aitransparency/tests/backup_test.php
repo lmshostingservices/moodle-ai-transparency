@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_aitransparency;
+
 #[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_aitransparency_plugin::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_aitransparency_plugin::class)]
 /**

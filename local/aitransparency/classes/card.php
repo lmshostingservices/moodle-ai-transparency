@@ -115,7 +115,7 @@ class card {
             'smart' => $smart,
             'declareurl' => $declareurl,
             'declared' => $declared,
-            'declarationsurl' => $isteacher && $onpage && $setting->declrequired
+            'declarationsurl' => $isteacher && $setting->declrequired
                 ? (new \moodle_url('/local/aitransparency/declarations.php', ['cmid' => $cm->id]))->out(false) : '',
             'resultsurl' => (new \moodle_url('/local/aitransparency/poll.php', ['cmid' => $cm->id]))->out(false),
             'courseurl' => (new \moodle_url('/local/aitransparency/course.php', ['id' => $cm->course]))->out(false),

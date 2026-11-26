@@ -456,6 +456,51 @@ class manager {
     }
 
     /**
+     * All student declarations for an assessment, keyed by user id, loaded in two queries.
+     *
+     * @param int $cmid
+     * @param string $itemtype
+     * @param int[] $userids only these users; an empty list returns nothing
+     * @return stdClass[] declarations with uses and contribution decoded, like get_item_decl()
+     */
+    public static function get_student_decls(int $cmid, string $itemtype, array $userids): array {
+        global $DB;
+        if (!$userids) {
+            return [];
+        }
+        $result = [];
+        foreach (array_chunk(array_values($userids), 1000) as $chunk) {
+            [$usql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED, 'u');
+            $params += ['cmid' => $cmid, 'itemtype' => $itemtype, 'role' => 'student'];
+            $decls = $DB->get_records_select(
+                'local_aitransparency_decl',
+                "cmid = :cmid AND itemtype = :itemtype AND role = :role AND userid $usql",
+                $params,
+                'id ASC'
+            );
+            if (!$decls) {
+                continue;
+            }
+            [$dsql, $dparams] = $DB->get_in_or_equal(array_keys($decls), SQL_PARAMS_NAMED, 'd');
+            $uses = $DB->get_records_select('local_aitransparency_use', "declid $dsql", $dparams, 'sortorder ASC, id ASC');
+            foreach ($decls as $d) {
+                $d->uses = [];
+                $d->contribution = json_decode((string)$d->contribution, true) ?: [];
+            }
+            foreach ($uses as $u) {
+                $u->purposes = json_decode((string)$u->purposes, true) ?: [];
+                $u->checks = json_decode((string)$u->checks, true) ?: [];
+                $decls[$u->declid]->uses[] = $u;
+            }
+            foreach ($decls as $d) {
+                // The latest declaration wins when a student has more than one (a reopened attempt).
+                $result[(int)$d->userid] = $d;
+            }
+        }
+        return $result;
+    }
+
+    /**
      * Delete the teacher's declaration for an assessment.
      *
      * @param int $cmid
@@ -702,6 +747,7 @@ class manager {
      * @param string $itemtype
      * @param int $itemid
      * @param string $status submitted or draft
+     * @param int $userid the student, or 0 for all students on the item
      */
     public static function set_item_status(string $itemtype, int $itemid, string $status, int $userid = 0): void {
         global $DB;
