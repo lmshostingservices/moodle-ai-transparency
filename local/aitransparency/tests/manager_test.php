@@ -172,6 +172,46 @@ final class manager_test extends \advanced_testcase {
         $this->assertCount(3, manager::declaration_problems($decl, manager::get_setting($missing->cmid)));
     }
 
+    public function test_get_student_decls_matches_single_loads(): void {
+        $this->resetAfterTest();
+        [$course, $teacher, $student, $missing] = $this->setup_course();
+        $gen = $this->getDataGenerator();
+        $other = $gen->create_and_enrol($course, 'student');
+        $quiet = $gen->create_and_enrol($course, 'student');
+        $this->setUser($teacher);
+        manager::save_setting($course->id, $missing->cmid, ['level' => 'guided']);
+        $uses = [
+            ['tool' => 'chatgpt', 'stage' => 'planning', 'purposes' => ['brainstorm'], 'extent' => 1],
+            ['tool' => 'grammarly', 'stage' => 'revising', 'purposes' => ['editwriting'], 'extent' => 1, 'checks' => ['facts']],
+        ];
+        manager::save_student_decl(
+            $course->id,
+            $missing->cmid,
+            $student->id,
+            'assign_submission',
+            101,
+            true,
+            $uses,
+            ['ideas'],
+            true
+        );
+        manager::save_student_decl($course->id, $missing->cmid, $other->id, 'assign_submission', 102, false, [], [], true);
+
+        $all = manager::get_student_decls($missing->cmid, 'assign_submission', [$student->id, $other->id, $quiet->id]);
+        $this->assertEqualsCanonicalizing([$student->id, $other->id], array_keys($all));
+        foreach ([$student->id => 101, $other->id => 102] as $userid => $itemid) {
+            $single = manager::get_item_decl('assign_submission', $itemid);
+            $this->assertEquals($single, $all[$userid]);
+        }
+        $this->assertSame(['brainstorm'], $all[$student->id]->uses[0]->purposes);
+        $this->assertSame(['facts'], $all[$student->id]->uses[1]->checks);
+
+        // Only the requested users are returned, so a group filter is respected.
+        $onlyother = manager::get_student_decls($missing->cmid, 'assign_submission', [$other->id]);
+        $this->assertSame([(int)$other->id], array_keys($onlyother));
+        $this->assertSame([], manager::get_student_decls($missing->cmid, 'assign_submission', []));
+    }
+
     public function test_poll_is_anonymous_and_once_only(): void {
         global $DB;
         $this->resetAfterTest();

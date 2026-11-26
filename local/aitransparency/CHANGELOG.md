@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 (2026-11-26)
+
+- The AI declarations page and its CSV export now respect separate groups: a tutor sees only students in their own groups.
+- The AI declarations page loads all declarations in two queries instead of two per student (faster on large courses).
+- The CSV export uses the site's user identity fields instead of always including email.
+- Teachers can open the AI declarations page from assignments too (card link and activity More menu).
+- No PHP warning when an assessment is created by a script or web service without a marking mode.
+- Behat scenarios for declaring AI use, group visibility and the quiz pledge.
+
 ## 0.3.0 (2026-11-24)
 
 - Backup, restore and duplicate of all plugin data.

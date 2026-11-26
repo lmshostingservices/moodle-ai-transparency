@@ -44,23 +44,37 @@ $PAGE->set_heading(format_string($course->fullname));
 $PAGE->activityheader->disable();
 
 $itemtype = $cm->modname === 'assign' ? 'assign_submission' : manager::ITEM_MODULE;
-$students = get_enrolled_users($context, 'local/aitransparency:declare', 0, 'u.*', 'u.lastname, u.firstname');
-$decls = [];
-$records = $DB->get_records('local_aitransparency_decl', ['cmid' => $cm->id, 'role' => 'student', 'itemtype' => $itemtype]);
-foreach ($records as $d) {
-    $decls[$d->userid] = manager::get_item_decl($itemtype, (int)$d->itemid, (int)$d->userid);
+
+// Honour the activity's group mode, like the assignment grading table does.
+$groupmode = groups_get_activity_groupmode($cm);
+$currentgroup = groups_get_activity_group($cm, true);
+$seesallgroups = $groupmode != SEPARATEGROUPS || has_capability('moodle/site:accessallgroups', $context);
+if (!$seesallgroups && !$currentgroup) {
+    $students = [];
+} else {
+    $students = get_enrolled_users(
+        $context,
+        'local/aitransparency:declare',
+        (int)$currentgroup,
+        'u.*',
+        'u.lastname, u.firstname'
+    );
 }
+$decls = manager::get_student_decls((int)$cm->id, $itemtype, array_keys($students));
+$identityfields = \core_user\fields::get_identity_fields($context);
 
 if ($download === 'csv') {
     require_once($CFG->libdir . '/csvlib.class.php');
     $csv = new csv_export_writer();
     $csv->set_filename(clean_filename($cm->get_formatted_name() . '-ai-declarations'));
-    $csv->add_data(['Student', 'Email', 'Declared', 'Used AI', 'Tool', 'Stage', 'Purposes', 'Extent', 'Where',
-        'Cited', 'Checks', 'Within rules', 'Own work']);
+    $identityheads = array_map(fn($f) => \core_user\fields::get_display_name($f), $identityfields);
+    $csv->add_data(array_merge(['Student'], $identityheads, ['Declared', 'Used AI', 'Tool', 'Stage', 'Purposes', 'Extent', 'Where',
+        'Cited', 'Checks', 'Within rules', 'Own work']));
     foreach ($students as $u) {
         $d = $decls[$u->id] ?? null;
-        $base = [fullname($u), $u->email, $d ? userdate($d->timemodified, '%Y-%m-%d %H:%M') : '',
-            $d ? ($d->usedai ? 'yes' : 'no') : ''];
+        $identity = array_map(fn($f) => (string)($u->$f ?? ''), $identityfields);
+        $base = array_merge([fullname($u)], $identity, [$d ? userdate($d->timemodified, '%Y-%m-%d %H:%M') : '',
+            $d ? ($d->usedai ? 'yes' : 'no') : '']);
         $own = $d ? implode('; ', $d->contribution) : '';
         if (!$d || !$d->uses) {
             $csv->add_data(array_merge($base, ['', '', '', '', '', '', '', '', $own]));
@@ -96,6 +110,9 @@ foreach ($students as $u) {
 }
 
 echo $OUTPUT->header();
+if ($groupmode) {
+    groups_print_activity_menu($cm, $url);
+}
 echo $OUTPUT->render_from_template('local_aitransparency/declarations', [
     'name' => $cm->get_formatted_name(),
     'total' => count($students),

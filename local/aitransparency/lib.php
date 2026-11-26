@@ -149,9 +149,10 @@ function local_aitransparency_coursemodule_edit_post_actions($data, $course) {
     if (!has_capability('local/aitransparency:configure', context_module::instance($cmid))) {
         return $data;
     }
+    $marking = $data->aitp_markingmode ?? 'none';
     $fields = [
         'level' => $data->aitp_level,
-        'markingmode' => in_array($data->aitp_markingmode ?? 'none', vocab::MARKING, true) ? $data->aitp_markingmode : 'none',
+        'markingmode' => in_array($marking, vocab::MARKING, true) ? $marking : 'none',
         'declrequired' => !empty($data->aitp_declrequired),
         'evidencerequired' => !empty($data->aitp_evidencerequired),
         'pollenabled' => !empty($data->aitp_pollenabled),
@@ -222,7 +223,7 @@ function local_aitransparency_extend_settings_navigation(settings_navigation $se
             'local_aitransparency_smart'
         );
     }
-    if ($cm->modname !== 'assign' && has_capability('local/aitransparency:viewdeclarations', $context)) {
+    if (has_capability('local/aitransparency:viewdeclarations', $context)) {
         $node->add(
             get_string('declarations', 'local_aitransparency'),
             new moodle_url('/local/aitransparency/declarations.php', ['cmid' => $cm->id]),
