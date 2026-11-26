@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2026-11-26)
+
+- First stable release. Includes the 0.3.1 go-live fixes and the 0.3.2 design and responsible AI audit. Release-tested on Moodle 4.5, 5.2 and 5.3.
+
 ## 0.3.2 (2026-11-26)
 
 - Moodle Design System styling now also covers the plugin's own fields on core Moodle forms: activity settings, the assignment AI declaration and the quiz pledge (MDS field, checkbox and radio styles, focus halo, dark mode, reduced motion).

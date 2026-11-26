@@ -6,9 +6,9 @@ This repository holds three plugins. Each folder is laid out where it installs i
 
 | Plugin | Folder | Release | What it does |
 |---|---|---|---|
-| `local_aitransparency` | `local/aitransparency` | 0.3.2 | Core: AI levels, course AI statement check with Accept all, AI-smart assessment check, AI card, anonymous poll, declarations page, PDF export, backup and privacy |
-| `assignsubmission_aideclaration` | `mod/assign/submission/aideclaration` | 0.2.0 | AI use record on assignment submissions, with PDFs in "Download all submissions" |
-| `quizaccess_aideclaration` | `mod/quiz/accessrule/aideclaration` | 0.1.0 | AI rules and pledge before each quiz attempt (also in the Moodle app) |
+| `local_aitransparency` | `local/aitransparency` | 1.0.0 | Core: AI levels, course AI statement check with Accept all, AI-smart assessment check, AI card, anonymous poll, declarations page, PDF export, backup and privacy |
+| `assignsubmission_aideclaration` | `mod/assign/submission/aideclaration` | 1.0.0 | AI use record on assignment submissions, with PDFs in "Download all submissions" |
+| `quizaccess_aideclaration` | `mod/quiz/accessrule/aideclaration` | 1.0.0 | AI rules and pledge before each quiz attempt (also in the Moodle app) |
 
 Install `local_aitransparency` first, then the companions. See each plugin's README and CHANGELOG.
 

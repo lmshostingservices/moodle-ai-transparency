@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'quizaccess_aideclaration';
-$plugin->version   = 2026112401;
+$plugin->version   = 2026112600;
 $plugin->requires  = 2024100700; // Moodle 4.5 LTS.
 $plugin->supported = [405, 503];
-$plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.1.0';
-$plugin->dependencies = ['local_aitransparency' => 2026112404];
+$plugin->maturity  = MATURITY_STABLE;
+$plugin->release   = '1.0.0';
+$plugin->dependencies = ['local_aitransparency' => 2026112602];
