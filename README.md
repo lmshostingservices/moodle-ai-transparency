@@ -6,11 +6,15 @@ This repository holds three plugins. Each folder is laid out where it installs i
 
 | Plugin | Folder | Release | What it does |
 |---|---|---|---|
-| `local_aitransparency` | `local/aitransparency` | 0.3.0 | Core: AI levels, course AI statement check with Accept all, AI-smart assessment check, AI card, anonymous poll, declarations page, PDF export, backup and privacy |
+| `local_aitransparency` | `local/aitransparency` | 0.3.2 | Core: AI levels, course AI statement check with Accept all, AI-smart assessment check, AI card, anonymous poll, declarations page, PDF export, backup and privacy |
 | `assignsubmission_aideclaration` | `mod/assign/submission/aideclaration` | 0.2.0 | AI use record on assignment submissions, with PDFs in "Download all submissions" |
 | `quizaccess_aideclaration` | `mod/quiz/accessrule/aideclaration` | 0.1.0 | AI rules and pledge before each quiz attempt (also in the Moodle app) |
 
 Install `local_aitransparency` first, then the companions. See each plugin's README and CHANGELOG.
+
+## No AI inside
+
+None of the three plugins calls an AI service, the Moodle AI subsystem, an LMS Labs server or any other outside service. Every check is rule-based (fixed patterns written by people), so there are no API keys, no AI credits and no Bring Your Own API Key option to buy. `local/aitransparency/tests/no_ai_calls_test.php` keeps this true. See [docs/eu-ai-act.md](docs/eu-ai-act.md) for what this means under the EU AI Act.
 
 ## Supported
 
@@ -20,7 +24,7 @@ Moodle 4.5 LTS to 5.3, PHP 8.1+. Tested on 4.5, 5.2 and 5.3 with PostgreSQL, and
 
 - PHPUnit tests live in each plugin's `tests/` folder.
 - Code style: `phpcs --standard=moodle` (moodle-cs), clean for branches 405 and 503.
-- Styling follows the Moodle Design System (`@moodlehq/design-system` 5.5.0) with the LMS Labs premium layer, scoped to `.local-aitransparency`.
+- Styling follows the Moodle Design System (`@moodlehq/design-system` 5.5.0) with the LMS Labs premium layer, scoped to `.local-aitransparency` and to the plugins' own fields on core Moodle forms (`aitp_*`, `aidecl_*`).
 
 ## Licence
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-11-26)
+
+- Moodle Design System styling now also covers the plugin's own fields on core Moodle forms: activity settings, the assignment AI declaration and the quiz pledge (MDS field, checkbox and radio styles, focus halo, dark mode, reduced motion).
+- AI-smart check: "Restore" is now an MDS ghost button instead of a Bootstrap link button.
+- Added: responsible AI (EU AI Act) notes in `docs/eu-ai-act.md`. The plugin makes no AI calls, so it is not an AI system under the Act; a new PHPUnit guard fails the build if an AI or outbound HTTP call is ever added without review.
+
 ## 0.3.1 (2026-11-26)
 
 - The AI declarations page and its CSV export now respect separate groups: a tutor sees only students in their own groups.
