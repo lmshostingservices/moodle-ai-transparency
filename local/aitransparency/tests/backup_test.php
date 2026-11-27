@@ -69,9 +69,12 @@ final class backup_test extends \advanced_testcase {
             true
         );
         manager::record_vote($quiz->cmid, $student->id, ['level' => 'same', 'clear' => 'yes']);
-        $DB->insert_record('local_aitransparency_resp', (object)['cmid' => $quiz->cmid, 'action' => 'kept',
+        $DB->insert_record(
+            'local_aitransparency_resp',
+            (object)['cmid' => $quiz->cmid, 'action' => 'kept',
             'message' => 'You said the rules were clear, so we kept them.', 'userid' => $teacher->id,
-            'timecreated' => time()]);
+            'timecreated' => time()]
+        );
         $this->setAdminUser();
         return [$course, $teacher, $student, $quiz];
     }

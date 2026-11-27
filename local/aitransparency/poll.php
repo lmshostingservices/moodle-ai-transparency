@@ -74,8 +74,11 @@ if ($action === 'respond') {
             \core\output\notification::NOTIFY_ERROR
         );
     }
-    $DB->insert_record('local_aitransparency_resp', (object)['cmid' => $cm->id, 'action' => $respond,
-        'message' => $message, 'userid' => $USER->id, 'timecreated' => time()]);
+    $DB->insert_record(
+        'local_aitransparency_resp',
+        (object)['cmid' => $cm->id, 'action' => $respond,
+        'message' => $message, 'userid' => $USER->id, 'timecreated' => time()]
+    );
     redirect(
         $url,
         get_string('response_published', 'local_aitransparency'),

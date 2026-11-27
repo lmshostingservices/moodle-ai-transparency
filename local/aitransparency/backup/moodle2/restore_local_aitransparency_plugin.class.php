@@ -89,8 +89,12 @@ class restore_local_aitransparency_plugin extends restore_local_plugin {
         $data->cmid = $cmid;
         $data->courseid = $courseid;
         if ($data->role === 'teacher') {
-            $DB->delete_records_select('local_aitransparency_use', 'declid IN (SELECT id FROM {local_aitransparency_decl}
-                WHERE cmid = ? AND role = ?)', [$cmid, 'teacher']);
+            $DB->delete_records_select(
+                'local_aitransparency_use',
+                'declid IN (SELECT id FROM {local_aitransparency_decl}
+                WHERE cmid = ? AND role = ?)',
+                [$cmid, 'teacher']
+            );
             $DB->delete_records('local_aitransparency_decl', ['cmid' => $cmid, 'role' => 'teacher']);
         }
         $this->declid = $DB->insert_record('local_aitransparency_decl', $data);

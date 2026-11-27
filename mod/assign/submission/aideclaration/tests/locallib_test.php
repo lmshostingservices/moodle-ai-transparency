@@ -40,8 +40,11 @@ final class locallib_test extends \advanced_testcase {
         $course = $gen->create_course();
         $teacher = $gen->create_and_enrol($course, 'editingteacher');
         $student = $gen->create_and_enrol($course, 'student');
-        $instance = $gen->create_module('assign', ['course' => $course->id,
-            'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_aideclaration_enabled' => 1]);
+        $instance = $gen->create_module(
+            'assign',
+            ['course' => $course->id,
+            'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_aideclaration_enabled' => 1]
+        );
         $this->setUser($teacher);
         manager::save_setting($course->id, $instance->cmid, ['level' => 'guided', 'allowed' => ['brainstorm']]);
 
@@ -97,15 +100,20 @@ final class locallib_test extends \advanced_testcase {
         $gen = $this->getDataGenerator();
         $course = $gen->create_course();
         $student = $gen->create_and_enrol($course, 'student');
-        $instance = $gen->create_module('assign', ['course' => $course->id,
-            'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_aideclaration_enabled' => 1]);
+        $instance = $gen->create_module(
+            'assign',
+            ['course' => $course->id,
+            'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_aideclaration_enabled' => 1]
+        );
         $this->setUser($student);
         [, $cm] = get_course_and_cm_from_cmid($instance->cmid);
         $assign = new \assign(\context_module::instance($cm->id), $cm, $course);
         $plugin = $assign->get_submission_plugin_by_type('aideclaration');
         $submission = $assign->get_user_submission($student->id, true);
-        $this->assertTrue($plugin->save($submission, (object)['aidecl_usedai' => 'no', 'aidecl_confirm1' => 1,
-            'aidecl_confirm2' => 1]));
+        $this->assertTrue(
+            $plugin->save($submission, (object)['aidecl_usedai' => 'no', 'aidecl_confirm1' => 1,
+            'aidecl_confirm2' => 1])
+        );
         $show = false;
         $this->assertStringContainsString(
             get_string('badge_noai', 'local_aitransparency'),
