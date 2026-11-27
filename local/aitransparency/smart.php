@@ -61,7 +61,7 @@ if ($action && confirm_sesskey()) {
         smart::restore((int)$cm->id, $key);
         $message = get_string('smart_restored_one', 'local_aitransparency');
     } else if ($action === 'undo') {
-        $count = manager::undo_batch((int)$course->id, required_param('batch', PARAM_RAW_TRIMMED));
+        $count = manager::undo_batch((int)$course->id, required_param('batch', PARAM_ALPHANUMEXT));
         $message = get_string('undone', 'local_aitransparency', $count);
     }
     redirect($url, $message, null, \core\output\notification::NOTIFY_SUCCESS);

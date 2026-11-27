@@ -1,6 +1,8 @@
 # Changelog
 
-## [v1.0.0] - 2026-11-26
+## [v1.0.0] - 2026-11-27
+
+- Release pipeline checks: no PARAM_RAW left. Admin tool lists use PARAM_TEXT, extra tool names and vendors are cleaned, and undo batch ids use PARAM_ALPHANUMEXT.
 
 - First stable release. Includes the 0.3.1 go-live fixes and the 0.3.2 design and responsible AI audit. Release-tested on Moodle 4.5, 5.2 and 5.3.
 

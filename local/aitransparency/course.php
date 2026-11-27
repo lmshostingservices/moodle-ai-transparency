@@ -69,7 +69,7 @@ if (($action || $accept || $reject) && confirm_sesskey()) {
         [$added, $changed] = smart::add_all_course($course->id, manager::new_batchid());
         $message = get_string('smart_added_course', 'local_aitransparency', (object)['added' => $added, 'changed' => $changed]);
     } else if ($action === 'undo') {
-        $batch = required_param('batch', PARAM_RAW_TRIMMED);
+        $batch = required_param('batch', PARAM_ALPHANUMEXT);
         $count = manager::undo_batch($course->id, $batch);
         $message = get_string('undone', 'local_aitransparency', $count);
     } else if (in_array($action, ['save', 'applylevel', 'applydisclosure'], true)) {

@@ -158,7 +158,13 @@ class vocab {
             if (count($bits) < 2 || !preg_match('/^[a-z0-9_]{2,40}$/', $bits[0]) || $bits[0] === 'other') {
                 continue;
             }
-            $tools[$bits[0]] = [$bits[1], $bits[2] ?? '', clean_param($bits[3] ?? '', PARAM_URL), false, 'extra'];
+            $tools[$bits[0]] = [
+                clean_param($bits[1], PARAM_TEXT),
+                clean_param($bits[2] ?? '', PARAM_TEXT),
+                clean_param($bits[3] ?? '', PARAM_URL),
+                false,
+                'extra',
+            ];
         }
         $tools['other'] = [get_string('tool_other', 'local_aitransparency'), '', '', false, 'other'];
         $cache = $tools;
