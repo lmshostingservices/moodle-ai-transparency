@@ -26,6 +26,13 @@ Moodle 4.5 LTS to 5.3, PHP 8.1+. Tested on 4.5, 5.2 and 5.3 with PostgreSQL, and
 - Code style: `phpcs --standard=moodle` (moodle-cs), clean for branches 405 and 503.
 - Styling follows the Moodle Design System (`@moodlehq/design-system` 5.5.0) with the LMS Labs premium layer, scoped to `.local-aitransparency` and to the plugins' own fields on core Moodle forms (`aitp_*`, `aidecl_*`).
 
+## Documentation and support
+
+- **Docs:** [docs/README.md](docs/README.md), in the same 11 chapters as the full tutorial video. A visual version is in [docs/index.html](docs/index.html).
+- **Issues:** [GitHub Issues](https://github.com/lmshostingservices/moodle-ai-transparency/issues). Use the bug report or feature request form.
+- **Marketplace listing copy and screenshots:** [docs/marketplace-listing.md](docs/marketplace-listing.md) and [docs/marketplace](docs/marketplace).
+- **Release notes:** [docs/release-notes-1.0.0.md](docs/release-notes-1.0.0.md).
+
 ## Licence
 
 GNU GPL v3 or later. LMS Labs by LMS Hosting Services.
