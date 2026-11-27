@@ -231,10 +231,8 @@ final class manager_test extends \advanced_testcase {
         [$course, $teacher, $student, $missing] = $this->setup_course();
         $this->setUser($teacher);
         manager::save_setting($course->id, $missing->cmid, ['level' => 'restricted']);
-        $this->assertTrue(
-            manager::record_vote($missing->cmid, $student->id, ['level' => 'toostrict', 'clear' => 'clear',
-            'comfortcreate' => 4, 'want' => ['translate', 'nonsense']])
-        );
+        $vote = ['level' => 'toostrict', 'clear' => 'clear', 'comfortcreate' => 4, 'want' => ['translate', 'nonsense']];
+        $this->assertTrue(manager::record_vote($missing->cmid, $student->id, $vote));
         $this->assertFalse(manager::record_vote($missing->cmid, $student->id, ['level' => 'aboutright']));
         $ans = $DB->get_records('local_aitransparency_pollans', ['cmid' => $missing->cmid]);
         $this->assertCount(1, $ans);

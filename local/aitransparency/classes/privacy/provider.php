@@ -175,10 +175,14 @@ class provider implements
                 $data['pollvoted'] = transform::datetime($vote->timecreated);
             }
             $resps = $DB->get_records('local_aitransparency_resp', ['cmid' => $cmid, 'userid' => $userid]);
-            $data['responses'] = array_values(
-                array_map(fn($r) => ['action' => $r->action, 'message' => $r->message,
-                'timecreated' => transform::datetime($r->timecreated)], $resps)
-            );
+            $data['responses'] = [];
+            foreach ($resps as $r) {
+                $data['responses'][] = [
+                    'action' => $r->action,
+                    'message' => $r->message,
+                    'timecreated' => transform::datetime($r->timecreated),
+                ];
+            }
             writer::with_context($context)->export_data($sub, (object)$data);
         }
     }

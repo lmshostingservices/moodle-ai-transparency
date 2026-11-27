@@ -110,10 +110,8 @@ final class locallib_test extends \advanced_testcase {
         $assign = new \assign(\context_module::instance($cm->id), $cm, $course);
         $plugin = $assign->get_submission_plugin_by_type('aideclaration');
         $submission = $assign->get_user_submission($student->id, true);
-        $this->assertTrue(
-            $plugin->save($submission, (object)['aidecl_usedai' => 'no', 'aidecl_confirm1' => 1,
-            'aidecl_confirm2' => 1])
-        );
+        $data = (object)['aidecl_usedai' => 'no', 'aidecl_confirm1' => 1, 'aidecl_confirm2' => 1];
+        $this->assertTrue($plugin->save($submission, $data));
         $show = false;
         $this->assertStringContainsString(
             get_string('badge_noai', 'local_aitransparency'),
