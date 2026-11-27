@@ -30,11 +30,19 @@ class backup_assignsubmission_aideclaration_subplugin extends backup_subplugin {
     protected function define_submission_subplugin_structure() {
         $subplugin = $this->get_subplugin_element();
         $wrapper = new backup_nested_element($this->get_recommended_name());
-        $decl = new backup_nested_element('aidecl', ['id'], ['userid', 'itemid', 'usedai', 'contribution', 'confirmed',
-            'levelsnapshot', 'status', 'flagged', 'timecreated', 'timemodified']);
+        $decl = new backup_nested_element(
+            'aidecl',
+            ['id'],
+            ['userid', 'itemid', 'usedai', 'contribution', 'confirmed',
+            'levelsnapshot', 'status', 'flagged', 'timecreated', 'timemodified']
+        );
         $uses = new backup_nested_element('aidecl_uses');
-        $use = new backup_nested_element('aidecl_use', ['id'], ['tool', 'toolother', 'stage', 'purposes', 'extent',
-            'location', 'cited', 'checks', 'evidence', 'evidenceurl', 'withinrules', 'sortorder']);
+        $use = new backup_nested_element(
+            'aidecl_use',
+            ['id'],
+            ['tool', 'toolother', 'stage', 'purposes', 'extent',
+            'location', 'cited', 'checks', 'evidence', 'evidenceurl', 'withinrules', 'sortorder']
+        );
         $subplugin->add_child($wrapper);
         $wrapper->add_child($decl);
         $decl->add_child($uses);

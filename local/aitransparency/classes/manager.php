@@ -891,10 +891,16 @@ class manager {
         ];
         $now = time();
         // Day-level timestamp so answer order cannot be matched to vote order.
-        $DB->insert_record('local_aitransparency_pollans', (object)['cmid' => $cmid, 'answers' => json_encode($clean),
-            'timecreated' => $now - ($now % DAYSECS)]);
-        $DB->insert_record('local_aitransparency_pollvote', (object)['cmid' => $cmid, 'userid' => $userid,
-            'timecreated' => $now]);
+        $DB->insert_record(
+            'local_aitransparency_pollans',
+            (object)['cmid' => $cmid, 'answers' => json_encode($clean),
+            'timecreated' => $now - ($now % DAYSECS)]
+        );
+        $DB->insert_record(
+            'local_aitransparency_pollvote',
+            (object)['cmid' => $cmid, 'userid' => $userid,
+            'timecreated' => $now]
+        );
         return true;
     }
 

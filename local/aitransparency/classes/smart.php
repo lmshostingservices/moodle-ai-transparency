@@ -263,12 +263,18 @@ class smart {
         $type = self::TYPE_PREFIX . $key;
         $now = time();
         if ($rec = $DB->get_record('local_aitransparency_sugg', ['cmid' => $cmid, 'type' => $type])) {
-            $DB->update_record('local_aitransparency_sugg', (object)['id' => $rec->id, 'status' => 'rejected',
-                'timemodified' => $now]);
+            $DB->update_record(
+                'local_aitransparency_sugg',
+                (object)['id' => $rec->id, 'status' => 'rejected',
+                'timemodified' => $now]
+            );
         } else {
-            $DB->insert_record('local_aitransparency_sugg', (object)['courseid' => $cm->course, 'cmid' => $cmid,
+            $DB->insert_record(
+                'local_aitransparency_sugg',
+                (object)['courseid' => $cm->course, 'cmid' => $cmid,
                 'type' => $type, 'payload' => null, 'texthash' => '', 'needschoice' => 0, 'status' => 'rejected',
-                'timecreated' => $now, 'timemodified' => $now]);
+                'timecreated' => $now, 'timemodified' => $now]
+            );
         }
     }
 

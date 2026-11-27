@@ -136,8 +136,13 @@ class declaration_form {
             $mform->addElement('select', "aidecl_extent[$i]", get_string('extent', $c), $extents);
             $mform->setDefault("aidecl_extent[$i]", (string)($u->extent ?? 1));
             $els[] = "aidecl_location[$i]";
-            $mform->addElement('text', "aidecl_location[$i]", get_string('location', $c), ['size' => 40,
-                'placeholder' => get_string('location_example', $c)]);
+            $mform->addElement(
+                'text',
+                "aidecl_location[$i]",
+                get_string('location', $c),
+                ['size' => 40,
+                'placeholder' => get_string('location_example', $c)]
+            );
             $mform->setType("aidecl_location[$i]", PARAM_TEXT);
             $mform->setDefault("aidecl_location[$i]", $u->location ?? '');
             $els[] = "aidecl_cited[$i]";

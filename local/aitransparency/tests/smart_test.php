@@ -71,10 +71,12 @@ final class smart_test extends \advanced_testcase {
         $this->assertEquals('needswork', $r->band);
         $this->assertCount(7, $r->open);
 
-        [$course, $cm] = $this->make('<p>This task builds your ability to analyse policy. Use your own workplace as the case. '
+        [$course, $cm] = $this->make(
+            '<p>This task builds your ability to analyse policy. Use your own workplace as the case. '
             . 'Submit your plan and a draft. Ask a GenAI tool for a summary and critically evaluate the output. '
             . 'Reflect on what you learned. Reference all sources in APA. Present your findings in class. '
-            . 'Include your best prompt.</p>');
+            . 'Include your best prompt.</p>'
+        );
         manager::save_setting($course->id, (int)$cm->id, ['level' => 'permitted']);
         $r = smart::analyse($cm, manager::get_setting((int)$cm->id));
         $this->assertEquals($r->total, $r->score);

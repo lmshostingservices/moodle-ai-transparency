@@ -111,14 +111,14 @@ if ($hassiteconfig) {
             get_string('extratools', $c),
             get_string('extratools_desc', $c),
             '',
-            PARAM_RAW
+            PARAM_TEXT
         ));
         $settings->add(new admin_setting_configtext(
             $c . '/disabledtools',
             get_string('disabledtools', $c),
             get_string('disabledtools_desc', $c),
             '',
-            PARAM_RAW_TRIMMED
+            PARAM_TEXT
         ));
 
         $settings->add(new admin_setting_heading($c . '/linksheading', get_string('linksheading', $c), ''));

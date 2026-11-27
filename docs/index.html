@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>AI Transparency for Moodle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Documentation for AI Transparency for Moodle: two-way AI transparency for assessments. Chapters match the full tutorial video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anton&display=swap">
+<style>
+/* Layout: left chapter rail (matches the tutorial's chapter list) + reading column of browser-framed screenshots. */
+:root {
+  --bg: #f2f7fd; --surface: #ffffff; --surface-2: #f7f9fc; --line: #dfe6f0; --fg: #0f172a; --muted: #475569;
+  --accent: #0e88ff; --accent-ink: #0b6fd0; --purple: #7f10f9; --magenta: #c6007f; --pin: #c3037c;
+  --ok-bg: #e3f7ea; --ok-fg: #12632f; --warn-bg: #fff1e0; --warn-fg: #8a4b00; --info-bg: #e5f1ff; --info-fg: #0b4f94;
+  --shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.18);
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1220; --surface: #121b2c; --surface-2: #172236; --line: #26334a; --fg: #e6edf7; --muted: #a3b1c6;
+  --accent: #4aa8ff; --accent-ink: #7cc0ff; --purple: #b67cff; --magenta: #ff5fb8; --pin: #e0359a;
+  --ok-bg: #12321f; --ok-fg: #8fe0aa; --warn-bg: #3a2610; --warn-fg: #ffc27a; --info-bg: #10284a; --info-fg: #9ccbff;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #121b2c; --surface-2: #172236; --line: #26334a; --fg: #e6edf7; --muted: #a3b1c6;
+  --accent: #4aa8ff; --accent-ink: #7cc0ff; --purple: #b67cff; --magenta: #ff5fb8; --pin: #e0359a;
+  --ok-bg: #12321f; --ok-fg: #8fe0aa; --warn-bg: #3a2610; --warn-fg: #ffc27a; --info-bg: #10284a; --info-fg: #9ccbff;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--accent-ink); }
+code { font: 0.86em var(--mono); background: var(--surface-2); border: 1px solid var(--line); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.topbar .in { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+.logo { background: #fff; border-radius: 12px; padding: 6px 10px; display: inline-flex; box-shadow: 0 0 0 1px var(--line); flex: none; }
+.logo img { height: 34px; width: auto; display: block; }
+.prod { font-weight: 700; font-size: 15px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prod span { color: var(--muted); font-weight: 500; }
+.search { margin-left: auto; flex: 0 1 260px; min-width: 0; }
+.search input { width: 100%; font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); }
+.cta { flex: none; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 14px; border-radius: 10px; }
+.cta:hover { background: var(--accent-ink); }
+
+.hero { padding-block: 48px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(900px 420px at 85% 10%, color-mix(in srgb, var(--purple) 16%, transparent), transparent 70%),
+              radial-gradient(700px 380px at 10% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
+.hero .in { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 32px; align-items: end; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 76px); line-height: 1; letter-spacing: 0.01em; margin: 0 0 8px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--purple); }
+.hero p { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.facts .f-noai { background: var(--ok-bg); color: var(--ok-fg); border-color: transparent; }
+.hero .char { align-self: end; }
+.hero .char img { width: auto; max-width: 100%; height: 300px; object-fit: contain; margin-left: auto; display: block; filter: drop-shadow(0 14px 24px rgba(15,23,42,.18)); }
+
+.layout { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px;
+  padding-block: 8px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.rail { position: sticky; top: calc(72px + env(safe-area-inset-top, 0px)); align-self: start; }
+nav.rail h2 { font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 8px 10px; }
+nav.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.rail a { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; text-decoration: none; color: var(--fg);
+  padding: 7px 10px; border-radius: 10px; font-size: 14.5px; font-weight: 500; }
+nav.rail a:hover { background: var(--surface); }
+nav.rail a.on { background: var(--surface); box-shadow: var(--shadow); font-weight: 700; }
+nav.rail .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: #22c65e; }
+nav.rail .t { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.rail .more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+main { min-width: 0; }
+.chapter { padding-block: 32px; border-bottom: 1px solid var(--line); }
+.chead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.cnum { font-size: 13px; font-weight: 700; color: var(--magenta); width: 100%; }
+.chead h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.vt { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+.chapter p, .chapter li { max-width: 72ch; }
+.chapter h3 { font-size: 19px; margin: 28px 0 8px; letter-spacing: -0.01em; }
+.lead { font-size: 18px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.tile h3 { margin: 0 0 6px; font-size: 17px; }
+.tile p { margin: 0; color: var(--muted); font-size: 15px; }
+.noai { background: var(--ok-bg); color: var(--ok-fg); border-radius: 14px; padding: 18px 20px; margin: 20px 0; }
+.noai h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: 0.01em; }
+.noai p { margin: 0; max-width: 80ch; }
+.tip { background: var(--info-bg); color: var(--info-fg); border-radius: 12px; padding: 12px 16px; }
+.steps { padding-left: 22px; display: grid; gap: 8px; }
+
+.tablewrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+.chip { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.chip.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.chip.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.chip.info { background: var(--info-bg); color: var(--info-fg); }
+
+.fig { margin: 20px 0; min-width: 0; }
+.frame { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+.bar span { margin-left: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot { position: relative; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: var(--pin); color: #fff;
+  font-size: 13px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0,0,0,.25); }
+.enlarge { position: absolute; right: 10px; bottom: 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; opacity: .92; }
+.enlarge:hover { opacity: 1; }
+figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; max-width: 80ch; }
+figcaption strong { color: var(--fg); }
+.legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.lnum { width: 20px; height: 20px; border-radius: 50%; background: var(--pin); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pair .fig { margin: 20px 0 0; }
+.phonepair { grid-template-columns: minmax(0, 1fr) 240px; align-items: start; }
+.fig.phone .frame { border-radius: 28px; padding: 8px; background: #0f172a; border: 0; }
+.fig.phone .shot img { aspect-ratio: auto; border-radius: 20px; }
+.fig.phone .enlarge { display: none; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin: 8px 0; max-width: 80ch; }
+summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+details p { margin: 0 0 14px; color: var(--muted); }
+
+.gallery-sec { padding-block: 32px; }
+.gallery-sec h2 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.02em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.chip-f { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip-f.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.g-item { font: inherit; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 0; overflow: hidden; cursor: pointer; color: var(--fg); }
+.g-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.g-item span { display: block; padding: 8px 10px; font-size: 13.5px; font-weight: 600; }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(4,8,18,.86); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lightbox figure { margin: 0; max-width: min(1500px, 100%); }
+.lightbox img { max-width: 100%; max-height: 82vh; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+.lightbox figcaption { color: #e6edf7; text-align: center; margin: 10px auto 0; }
+.lightbox button { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); font: inherit; font-weight: 700; background: #fff; color: #0f172a; border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.hidden-by-search, .lightbox[hidden], .g-item[hidden] { display: none !important; }
+footer { padding-block: 32px 48px; color: var(--muted); font-size: 13.5px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+footer .in { max-width: 1320px; margin: 0 auto; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.rail { position: static; }
+  nav.rail ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .hero .in { grid-template-columns: minmax(0, 1fr) 150px; }
+}
+@media (max-width: 700px) {
+  .three, .pair, .phonepair { grid-template-columns: minmax(0, 1fr); }
+  .hero .in { grid-template-columns: minmax(0, 1fr); }
+  .hero .char { display: none; }
+  .search, .prod span { display: none; }
+  .fig.phone { max-width: 260px; }
+}
+</style>
+
+</head><body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="https://lms-labs.com" target="_blank" rel="noopener"><img src="img/lmslabs-logo.png" alt="LMS Labs by LMS Hosting Services" width="102" height="34"></a>
+  <div class="prod">AI Transparency <span>· docs for version 1.0.0</span></div>
+  <div class="search"><label class="visually-hidden" for="q" hidden>Search the docs</label><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs"></div>
+  <a class="cta" href="https://lms-labs.com" target="_blank" rel="noopener">lms-labs.com</a>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <h1>AI Transparency <em>for Moodle&trade;</em></h1>
+    <p>Clear AI rules for every assessment, structured AI declarations from students, and an anonymous student voice. Teachers say it. Students say it. Clear on both sides.</p>
+    <div class="facts"><span class="f-noai">No AI inside · no AI credits</span><span>Moodle&trade; 4.5 to 5.3</span><span>3 plugins · version 1.0.0</span><span>GPL v3</span></div>
+  </div>
+  <div class="char"><img src="img/amara.png" alt="Dr Amara Osei, the tutorial host, waving" width="106" height="300"></div>
+</div></header>
+
+<div class="layout">
+  <nav class="rail" aria-label="Chapters">
+    <h2>Tutorial chapters</h2>
+    <ol id="nav"><li><a href="#welcome"><span class="n">1</span>Welcome<span class="t">0:00</span></a></li><li><a href="#install"><span class="n">2</span>Install and set up<span class="t">0:50</span></a></li><li><a href="#check"><span class="n">3</span>Check AI statements<span class="t">1:27</span></a></li><li><a href="#smart"><span class="n">4</span>AI-smart check<span class="t">2:30</span></a></li><li><a href="#students"><span class="n">5</span>What students see<span class="t">3:22</span></a></li><li><a href="#record"><span class="n">6</span>The AI use record<span class="t">3:54</span></a></li><li><a href="#review"><span class="n">7</span>Reviewing declarations<span class="t">4:41</span></a></li><li><a href="#voice"><span class="n">8</span>Student voice<span class="t">5:22</span></a></li><li><a href="#quizzes"><span class="n">9</span>Quizzes<span class="t">5:53</span></a></li><li><a href="#settings"><span class="n">10</span>Settings<span class="t">6:19</span></a></li><li><a href="#wrapup"><span class="n">11</span>Wrap-up<span class="t">6:41</span></a></li></ol>
+    <ol class="more"><li><a href="#gallery"><span class="n" style="background:var(--purple)">+</span>Every screen</a></li></ol>
+  </nav>
+  <main id="main">
+    <section class="chapter" id="welcome">
+<header class="chead"><span class="cnum">Chapter 1</span><h2>Welcome</h2><span class="vt">Video chapter 0:00</span></header>
+
+<p class="lead">AI Transparency for Moodle™ makes AI use clear on both sides of every assessment. Teachers say what AI use is allowed and how they used AI themselves. Students say how they used it, in a short structured record instead of a blank comment box. Students also get an anonymous say, and teachers reply with "You said, we did".</p>
+<div class="three">
+  <div class="tile"><h3>Teachers say it</h3><p>An AI level for every assessment (Permitted, Guided or Restricted), the allowed and not-allowed uses, and the teacher's own AI use in plain sentences.</p></div>
+  <div class="tile"><h3>Students say it</h3><p>A structured AI use record at submission: tool, stage of work, purpose, how much, where, cited or not, and how it was checked.</p></div>
+  <div class="tile"><h3>Everyone gets a say</h3><p>An anonymous poll on each assessment. Teachers answer in the open, so students see their feedback acted on.</p></div>
+</div>
+<div class="noai"><h3>No AI inside. No AI credits. No ChatGPT.</h3>
+<p>Every check is a fixed rule written by people and runs entirely inside your own Moodle™. Nothing is sent to an AI service, to LMS Labs or anywhere else. There is nothing to subscribe to and no student data leaves your site. The plugins help you be open about AI that people use elsewhere. They are not an AI system themselves, so they bring no EU AI Act provider duties.</p></div>
+<h3>Three plugins</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Plugin</th><th>What it adds</th><th>Folder</th></tr></thead>
+<tbody>
+<tr><td><code>local_aitransparency</code></td><td>The core: course AI page, AI-smart check, AI card, declarations page, PDF, poll, backup and privacy</td><td><code>local/aitransparency</code></td></tr>
+<tr><td><code>assignsubmission_aideclaration</code></td><td>The AI use record on assignment submissions, and PDFs in Download all submissions</td><td><code>mod/assign/submission/aideclaration</code></td></tr>
+<tr><td><code>quizaccess_aideclaration</code></td><td>AI rules and a pledge before each quiz attempt (also in the Moodle™ app)</td><td><code>mod/quiz/accessrule/aideclaration</code></td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="install">
+<header class="chead"><span class="cnum">Chapter 2</span><h2>Install and set up</h2><span class="vt">Video chapter 0:50</span></header>
+
+<p>Works with Moodle™ 4.5 LTS, 5.0, 5.1, 5.2 and 5.3, PHP 8.1 or later, on PostgreSQL, MariaDB or MySQL. No Composer, no build step and no outside services.</p>
+<ol class="steps">
+<li><strong>Install the core plugin first.</strong> Go to Site administration > Plugins > Install plugins and upload <code>local_aitransparency_v1.0.0.zip</code>. Then install <code>assignsubmission_aideclaration_v1.0.0.zip</code> and <code>quizaccess_aideclaration_v1.0.0.zip</code>. Both need the core plugin.</li>
+<li><strong>Upgrade the database.</strong> Moodle™ shows the three plugins on the Notifications page. Select Upgrade Moodle database now.</li>
+<li><strong>Purge all caches.</strong> Site administration > Development > Purge caches > Purge all caches. This makes every browser pick up the plugin's styles straight away.</li>
+<li><strong>Choose your institution profile.</strong> Open Site administration > Plugins > Local plugins > AI transparency. Set the default AI level, which assessment types are covered, and links to your student guide and academic integrity policy.</li>
+<li><strong>Tell your teachers.</strong> Each course now has an AI transparency page under More. That is where they start.</li>
+</ol>
+<figure class="fig wide browser" id="fig-site_settings">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Site settings</span></div>
+    <div class="shot"><img src="img/site_settings.jpg" alt="Site settings: Site administration &gt; Plugins &gt; Local plugins &gt; AI transparency." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/site_settings.jpg" data-cap="Site settings. Site administration &gt; Plugins &gt; Local plugins &gt; AI transparency." aria-label="Enlarge Site settings">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Site settings.</strong> Site administration &gt; Plugins &gt; Local plugins &gt; AI transparency.</figcaption>
+</figure>
+
+</section><section class="chapter" id="check">
+<header class="chead"><span class="cnum">Chapter 3</span><h2>Check AI statements</h2><span class="vt">Video chapter 1:27</span></header>
+
+<p>Open a course, then More > AI transparency. The page reads every assessment's description and instructions and gives each one a status. Suggestions are ready for every assessment that needs one.</p>
+<figure class="fig wide browser" id="fig-check_before">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Course AI page</span></div>
+    <div class="shot"><img src="img/check_before.jpg" alt="Course AI page: Every assessment in the course on one page, with a status for each and suggestions ready to accept." loading="lazy" decoding="async"><span class="pin" style="left:81.24%;top:68.22%">1</span><span class="pin" style="left:18.12%;top:33.80%">2</span>
+      <button class="enlarge" type="button" data-src="img/check_before.jpg" data-cap="Course AI page. Every assessment in the course on one page, with a status for each and suggestions ready to accept." aria-label="Enlarge Course AI page">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Course AI page.</strong> Every assessment in the course on one page, with a status for each and suggestions ready to accept.</figcaption><ol class="legend"><li><span class="lnum">1</span>Accept all</li><li><span class="lnum">2</span>Course summary</li></ol>
+</figure>
+<div class="tablewrap"><table>
+<thead><tr><th>Status</th><th>What it means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><span class="chip ok">Stated</span></td><td>Level set, disclosure complete.</td><td>Nothing.</td></tr>
+<tr><td><span class="chip warn">Missing</span></td><td>No AI level and no AI wording.</td><td>Accept the suggested level, or pick one.</td></tr>
+<tr><td><span class="chip warn">Unclear</span></td><td>Mentions AI but states no level.</td><td>Read the quoted sentence, then choose a level.</td></tr>
+<tr><td><span class="chip warn">Conflict</span></td><td>The instructions and the setting disagree, for example "Do not use any AI tools" and "You may use AI to summarise".</td><td>Fix the wording or the level so they match.</td></tr>
+<tr><td><span class="chip info">No teacher disclosure</span></td><td>Level set, but your own AI use is not stated yet.</td><td>Pick a disclosure, such as "No AI used".</td></tr>
+</tbody></table></div>
+<figure class="fig wide browser" id="fig-check_table">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Inline level and disclosure</span></div>
+    <div class="shot"><img src="img/check_table.jpg" alt="Inline level and disclosure: Set the student AI level and your own AI disclosure for each assessment without opening its settings." loading="lazy" decoding="async"><span class="pin" style="left:33.95%;top:23.32%">1</span>
+      <button class="enlarge" type="button" data-src="img/check_table.jpg" data-cap="Inline level and disclosure. Set the student AI level and your own AI disclosure for each assessment without opening its settings." aria-label="Enlarge Inline level and disclosure">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Inline level and disclosure.</strong> Set the student AI level and your own AI disclosure for each assessment without opening its settings.</figcaption><ol class="legend"><li><span class="lnum">1</span>AI level</li></ol>
+</figure>
+<h3>Accept all, then undo if you need to</h3>
+<p>Accept suggestions one at a time, or select Accept all suggestions to apply every safe one at once. Suggestions that need your judgement, such as conflicts, are skipped and stay on the list. Apply to all sets one level or one disclosure for every assessment. Every change is logged, and Undo puts the last change back in one click.</p>
+<figure class="fig wide browser" id="fig-check_after">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>After Accept all</span></div>
+    <div class="shot"><img src="img/check_after.jpg" alt="After Accept all: Suggestions are applied in one click. The amber bar keeps the last change, so Undo puts everything back." loading="lazy" decoding="async"><span class="pin" style="left:18.12%;top:54.92%">1</span>
+      <button class="enlarge" type="button" data-src="img/check_after.jpg" data-cap="After Accept all. Suggestions are applied in one click. The amber bar keeps the last change, so Undo puts everything back." aria-label="Enlarge After Accept all">Enlarge</button></div>
+  </div>
+  <figcaption><strong>After Accept all.</strong> Suggestions are applied in one click. The amber bar keeps the last change, so Undo puts everything back.</figcaption><ol class="legend"><li><span class="lnum">1</span>One-click undo</li></ol>
+</figure>
+<p class="tip"><strong>Tip.</strong> Turn on the nightly check in site settings and the page stays up to date as teachers add new assessments.</p>
+
+</section><section class="chapter" id="smart">
+<header class="chead"><span class="cnum">Chapter 4</span><h2>AI-smart check</h2><span class="vt">Video chapter 2:30</span></header>
+
+<p>Banning AI rarely works, and an assessment that AI can complete in one prompt teaches little. The AI-smart check reads each assessment against nine design ideas that make students learn more when AI is around. Open it from the AI-smart column on the course page, or from Improve on the AI card.</p>
+<figure class="fig wide browser" id="fig-smart_check">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>AI-smart check</span></div>
+    <div class="shot"><img src="img/smart_check.jpg" alt="AI-smart check: A score for the task, then a tick or cross for each design idea, with wording you can add in one click." loading="lazy" decoding="async"><span class="pin" style="left:18.12%;top:51.56%">1</span>
+      <button class="enlarge" type="button" data-src="img/smart_check.jpg" data-cap="AI-smart check. A score for the task, then a tick or cross for each design idea, with wording you can add in one click." aria-label="Enlarge AI-smart check">Enlarge</button></div>
+  </div>
+  <figcaption><strong>AI-smart check.</strong> A score for the task, then a tick or cross for each design idea, with wording you can add in one click.</figcaption><ol class="legend"><li><span class="lnum">1</span>AI-smart score</li></ol>
+</figure>
+<div class="tablewrap"><table>
+<thead><tr><th>Design idea</th><th>Why it helps</th></tr></thead>
+<tbody>
+<tr><td>Explains why the task matters</td><td>Students who know the purpose are less likely to outsource it.</td></tr>
+<tr><td>Says clearly how AI may be used</td><td>Removes guessing about what is allowed.</td></tr>
+<tr><td>Asks for the working, not just the final product</td><td>Drafts and process notes show learning that AI cannot fake.</td></tr>
+<tr><td>Asks students to check and critique AI output</td><td>Builds judgement instead of copying.</td></tr>
+<tr><td>Connects to personal, local or real-world context</td><td>Workplace and placement detail is hard to generate.</td></tr>
+<tr><td>Includes reflection on learning and AI use</td><td>Students think about how they learned.</td></tr>
+<tr><td>Requires checked, referenced sources</td><td>Catches invented references.</td></tr>
+<tr><td>Students explain their work in their own words</td><td>A short Learning Validation Conversation confirms understanding.</td></tr>
+<tr><td>Builds students' AI skills on purpose (where AI is allowed)</td><td>Turns AI use into a skill that is taught and assessed.</td></tr>
+</tbody></table></div>
+<figure class="fig wide browser" id="fig-smart_criteria">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Suggested wording</span></div>
+    <div class="shot"><img src="img/smart_criteria.jpg" alt="Suggested wording: Each cross comes with student-facing wording that matches the assessment&#x27;s AI level. Add it, or mark it &quot;Not for this task&quot;." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/smart_criteria.jpg" data-cap="Suggested wording. Each cross comes with student-facing wording that matches the assessment&#x27;s AI level. Add it, or mark it &quot;Not for this task&quot;." aria-label="Enlarge Suggested wording">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Suggested wording.</strong> Each cross comes with student-facing wording that matches the assessment&#x27;s AI level. Add it, or mark it &quot;Not for this task&quot;.</figcaption>
+</figure>
+<p>Select Add for one idea, Add all for the assessment, or Make every assessment AI-smart on the course page. The added wording sits in its own block in the description, so you can edit it, and Undo removes it cleanly. The ideas draw on the University of Canberra GenAI for Students guide, the AI Assessment Scale (Perkins et al., 2024), TEQSA's assessment reform guidance (2023) and UNESCO's AI competency framework for students (2024).</p>
+
+</section><section class="chapter" id="students">
+<header class="chead"><span class="cnum">Chapter 5</span><h2>What students see</h2><span class="vt">Video chapter 3:22</span></header>
+
+<p>Every assessment with an AI level shows an <strong>AI in this assessment</strong> card at the top of the activity page. It tells students what is allowed, what is not, how their teacher used AI, and that they will declare their own use when they submit. It links to your student guide and integrity policy.</p>
+<div class="pair phonepair"><figure class="fig  browser" id="fig-student_card">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>AI in this assessment</span></div>
+    <div class="shot"><img src="img/student_card.jpg" alt="AI in this assessment: Students see what AI use is allowed and not allowed, and how their teacher used AI, before they start." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/student_card.jpg" data-cap="AI in this assessment. Students see what AI use is allowed and not allowed, and how their teacher used AI, before they start." aria-label="Enlarge AI in this assessment">Enlarge</button></div>
+  </div>
+  <figcaption><strong>AI in this assessment.</strong> Students see what AI use is allowed and not allowed, and how their teacher used AI, before they start.</figcaption>
+</figure><figure class="fig  phone" id="fig-student_phone">
+  <div class="frame">
+    <div class="shot"><img src="img/student_phone.jpg" alt="On a phone: The card stacks into one column on small screens." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/student_phone.jpg" data-cap="On a phone. The card stacks into one column on small screens." aria-label="Enlarge On a phone">Enlarge</button></div>
+  </div>
+  <figcaption><strong>On a phone.</strong> The card stacks into one column on small screens.</figcaption>
+</figure></div>
+<p>The three levels follow the University of Canberra model, and you can rename them for your institution.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Level</th><th>In short</th></tr></thead>
+<tbody>
+<tr><td><span class="chip ok">Permitted use</span></td><td>AI may be used throughout, as long as it is declared and checked.</td></tr>
+<tr><td><span class="chip info">Guided use</span></td><td>Only the listed uses, such as brainstorming or spelling checks.</td></tr>
+<tr><td><span class="chip warn">Restricted use</span></td><td>No AI, apart from any tools the assessment names, such as Grammarly for spelling.</td></tr>
+</tbody></table></div>
+<figure class="fig wide browser" id="fig-teacher_card">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>The card teachers see</span></div>
+    <div class="shot"><img src="img/teacher_card.jpg" alt="The card teachers see: Teachers see the same card as students, plus links to declarations, poll results and the AI-smart check." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/teacher_card.jpg" data-cap="The card teachers see. Teachers see the same card as students, plus links to declarations, poll results and the AI-smart check." aria-label="Enlarge The card teachers see">Enlarge</button></div>
+  </div>
+  <figcaption><strong>The card teachers see.</strong> Teachers see the same card as students, plus links to declarations, poll results and the AI-smart check.</figcaption>
+</figure>
+
+</section><section class="chapter" id="record">
+<header class="chead"><span class="cnum">Chapter 6</span><h2>The AI use record</h2><span class="vt">Video chapter 3:54</span></header>
+
+<p>When students submit an assignment, they either confirm they used no AI or add one short record for each AI tool. It takes about a minute, and it tells the marker far more than a free-text comment.</p>
+<div class="pair"><figure class="fig  browser" id="fig-record_form">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Declaring AI use</span></div>
+    <div class="shot"><img src="img/record_form.jpg" alt="Declaring AI use: At submission, students choose &quot;No AI&quot; or add a short AI use record for each tool they used." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/record_form.jpg" data-cap="Declaring AI use. At submission, students choose &quot;No AI&quot; or add a short AI use record for each tool they used." aria-label="Enlarge Declaring AI use">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Declaring AI use.</strong> At submission, students choose &quot;No AI&quot; or add a short AI use record for each tool they used.</figcaption>
+</figure><figure class="fig  browser" id="fig-record_form2">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>One AI use record</span></div>
+    <div class="shot"><img src="img/record_form2.jpg" alt="One AI use record: Tool, stage of work, what it was used for, how much, where in the work, whether it was cited, and how it was checked." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/record_form2.jpg" data-cap="One AI use record. Tool, stage of work, what it was used for, how much, where in the work, whether it was cited, and how it was checked." aria-label="Enlarge One AI use record">Enlarge</button></div>
+  </div>
+  <figcaption><strong>One AI use record.</strong> Tool, stage of work, what it was used for, how much, where in the work, whether it was cited, and how it was checked.</figcaption>
+</figure></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Field</th><th>What students choose</th></tr></thead>
+<tbody>
+<tr><td>Tool</td><td>One of 40+ tools, including ChatGPT, Claude, Gemini, Microsoft Copilot, Grok, Meta AI, DeepSeek, Mistral, Perplexity, NotebookLM, Grammarly, QuillBot, Firefly, Midjourney, GitHub Copilot and Cursor. Admins can add or hide tools.</td></tr>
+<tr><td>Stage of work</td><td>Understanding the task, planning, finding information, drafting, revising and editing, language support, data or code, or images and media.</td></tr>
+<tr><td>What it was used for</td><td>Each purpose is checked against the assessment's allowed uses.</td></tr>
+<tr><td>How much</td><td>From "Learning only, nothing in my work" to "Included largely unchanged".</td></tr>
+<tr><td>Where in the work</td><td>A short note, such as "Email 2, first paragraph".</td></tr>
+<tr><td>Cited and checked</td><td>Whether the use is cited, and how the student checked the output.</td></tr>
+<tr><td>Evidence</td><td>A link to the chat or transcript, or a pasted prompt log.</td></tr>
+</tbody></table></div>
+<p>Students finish with what is fully their own work and two confirmations. If a record falls outside the rules, they see it before they submit and can explain why.</p>
+
+</section><section class="chapter" id="review">
+<header class="chead"><span class="cnum">Chapter 7</span><h2>Reviewing declarations</h2><span class="vt">Video chapter 4:41</span></header>
+
+<p>Open AI declarations from the AI card or the activity's More menu. Tiles show how many students declared, how many used no AI and how many fall outside the rules. Separate groups are respected, so tutors see only their own students.</p>
+<figure class="fig wide browser" id="fig-declarations">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>AI declarations page</span></div>
+    <div class="shot"><img src="img/declarations.jpg" alt="AI declarations page: Every student in one list: who declared, who used no AI and whose use falls outside the rules." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/declarations.jpg" data-cap="AI declarations page. Every student in one list: who declared, who used no AI and whose use falls outside the rules." aria-label="Enlarge AI declarations page">Enlarge</button></div>
+  </div>
+  <figcaption><strong>AI declarations page.</strong> Every student in one list: who declared, who used no AI and whose use falls outside the rules.</figcaption>
+</figure>
+<figure class="fig wide browser" id="fig-declaration_detail">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>A full declaration</span></div>
+    <div class="shot"><img src="img/declaration_detail.jpg" alt="A full declaration: The acknowledgement statement, each AI use, APA references and Learning Validation Conversation prompts." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/declaration_detail.jpg" data-cap="A full declaration. The acknowledgement statement, each AI use, APA references and Learning Validation Conversation prompts." aria-label="Enlarge A full declaration">Enlarge</button></div>
+  </div>
+  <figcaption><strong>A full declaration.</strong> The acknowledgement statement, each AI use, APA references and Learning Validation Conversation prompts.</figcaption>
+</figure>
+<ul>
+<li><strong>Learning Validation Conversation prompts</strong> suggest a question to ask about each AI use, so a short chat confirms the student understands their work.</li>
+<li><strong>Grading table.</strong> The AI use declaration column shows each student's record next to their submission.</li>
+<li><strong>PDF in Download all submissions.</strong> Each student's folder includes <em>AI declaration.pdf</em> for moderation and audit.</li>
+<li><strong>Export CSV.</strong> One row per AI use, using your site's identity fields.</li>
+</ul>
+<figure class="fig wide browser" id="fig-grading">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Grading table</span></div>
+    <div class="shot"><img src="img/grading.jpg" alt="Grading table: The AI use declaration column sits beside each submission, so markers see it without opening anything." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/grading.jpg" data-cap="Grading table. The AI use declaration column sits beside each submission, so markers see it without opening anything." aria-label="Enlarge Grading table">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Grading table.</strong> The AI use declaration column sits beside each submission, so markers see it without opening anything.</figcaption>
+</figure>
+
+</section><section class="chapter" id="voice">
+<header class="chead"><span class="cnum">Chapter 8</span><h2>Student voice</h2><span class="vt">Video chapter 5:22</span></header>
+
+<p>Each assessment can run a short anonymous poll: is the AI level right, how comfortable are students with how the teacher used AI, are the rules clear, and which uses should be allowed. Answers are stored without a user id. Results show only after 5 responses, so no one can be identified.</p>
+<div class="pair"><figure class="fig  browser" id="fig-student_poll">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Have your say</span></div>
+    <div class="shot"><img src="img/student_poll.jpg" alt="Have your say: An anonymous four-question poll on each assessment. Results show only after 5 responses." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/student_poll.jpg" data-cap="Have your say. An anonymous four-question poll on each assessment. Results show only after 5 responses." aria-label="Enlarge Have your say">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Have your say.</strong> An anonymous four-question poll on each assessment. Results show only after 5 responses.</figcaption>
+</figure><figure class="fig  browser" id="fig-poll_results">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Student voice results</span></div>
+    <div class="shot"><img src="img/poll_results.jpg" alt="Student voice results: Answers as bars and tiles, and a reply box for &quot;You said, we did&quot;." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/poll_results.jpg" data-cap="Student voice results. Answers as bars and tiles, and a reply box for &quot;You said, we did&quot;." aria-label="Enlarge Student voice results">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Student voice results.</strong> Answers as bars and tiles, and a reply box for &quot;You said, we did&quot;.</figcaption>
+</figure></div>
+<p>Reply with "You said, we did": pick what changed (kept the rules, clarified them, changed the level, changed allowed uses, or will review next term) and add a short message. Students see the reply on the AI card.</p>
+<figure class="fig wide browser" id="fig-student_response">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>&quot;You said, we did&quot; on the card</span></div>
+    <div class="shot"><img src="img/student_response.jpg" alt="&quot;You said, we did&quot; on the card: Students see the teacher&#x27;s reply right on the assessment." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/student_response.jpg" data-cap="&quot;You said, we did&quot; on the card. Students see the teacher&#x27;s reply right on the assessment." aria-label="Enlarge &quot;You said, we did&quot; on the card">Enlarge</button></div>
+  </div>
+  <figcaption><strong>&quot;You said, we did&quot; on the card.</strong> Students see the teacher&#x27;s reply right on the assessment.</figcaption>
+</figure>
+
+</section><section class="chapter" id="quizzes">
+<header class="chead"><span class="cnum">Chapter 9</span><h2>Quizzes</h2><span class="vt">Video chapter 5:53</span></header>
+
+<p>With <code>quizaccess_aideclaration</code> installed, a quiz with an AI level shows its rules and a pledge before every attempt. Students tick "I will only use GenAI in the ways allowed above" to start. The pledge also appears in the Moodle™ app's Start attempt form. When the quiz asks for a declaration, students declare after the attempt using the same AI use record.</p>
+<div class="pair"><figure class="fig  browser" id="fig-quiz_pledge">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Quiz pledge</span></div>
+    <div class="shot"><img src="img/quiz_pledge.jpg" alt="Quiz pledge: Before each attempt, students see the quiz&#x27;s AI rules and tick a pledge to follow them." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/quiz_pledge.jpg" data-cap="Quiz pledge. Before each attempt, students see the quiz&#x27;s AI rules and tick a pledge to follow them." aria-label="Enlarge Quiz pledge">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Quiz pledge.</strong> Before each attempt, students see the quiz&#x27;s AI rules and tick a pledge to follow them.</figcaption>
+</figure><figure class="fig  browser" id="fig-quiz_declarations">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Quiz declarations</span></div>
+    <div class="shot"><img src="img/quiz_declarations.jpg" alt="Quiz declarations: Quiz declarations use the same page and records as assignments." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/quiz_declarations.jpg" data-cap="Quiz declarations. Quiz declarations use the same page and records as assignments." aria-label="Enlarge Quiz declarations">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Quiz declarations.</strong> Quiz declarations use the same page and records as assignments.</figcaption>
+</figure></div>
+
+</section><section class="chapter" id="settings">
+<header class="chead"><span class="cnum">Chapter 10</span><h2>Settings</h2><span class="vt">Video chapter 6:19</span></header>
+
+<h3>Activity settings</h3>
+<p>Each assessment's settings have an AI transparency section: the student AI level, allowed uses, your AI disclosure, AI in marking and feedback, whether a declaration is required, whether evidence is required when AI output is in the work, and whether the student poll runs. The course page sets the same things for every assessment at once.</p>
+<figure class="fig wide browser" id="fig-activity_settings">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Activity settings</span></div>
+    <div class="shot"><img src="img/activity_settings.jpg" alt="Activity settings: The AI transparency section in each activity&#x27;s settings." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/activity_settings.jpg" data-cap="Activity settings. The AI transparency section in each activity&#x27;s settings." aria-label="Enlarge Activity settings">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Activity settings.</strong> The AI transparency section in each activity&#x27;s settings.</figcaption>
+</figure>
+<h3>Site settings</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Setting</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td>Default level</td><td>The level suggested for assessments that state none.</td></tr>
+<tr><td>Require a level on assessments</td><td>Teachers cannot save an assessment without choosing an AI level.</td></tr>
+<tr><td>Assessment types</td><td>Which activities get an AI level, appear on the course page and are checked (default: Assignment, Quiz, Workshop).</td></tr>
+<tr><td>Show statement as</td><td>The AI card only, or the card plus a written statement in the description for exports and printing.</td></tr>
+<tr><td>Student voice poll on by default</td><td>New assessments include the anonymous poll.</td></tr>
+<tr><td>Minimum responses</td><td>Results stay hidden until this many students answer (default 5).</td></tr>
+<tr><td>Nightly check</td><td>Checks every visible course each night and refreshes suggestions.</td></tr>
+<tr><td>Extra AI tools</td><td>Add tools, one per line: key|Name|Vendor|URL.</td></tr>
+<tr><td>Hidden built-in tools</td><td>Hide built-in tools your institution does not allow.</td></tr>
+<tr><td>Student guide and policy links</td><td>Shown on every AI card.</td></tr>
+</tbody></table></div>
+<h3>Permissions</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Capability</th><th>Lets a user</th><th>Given to</th></tr></thead>
+<tbody>
+<tr><td><code>local/aitransparency:scancourse</code></td><td>Use the course AI transparency page</td><td>Editing teacher, manager</td></tr>
+<tr><td><code>local/aitransparency:configure</code></td><td>Set AI rules and disclose AI use on an assessment</td><td>Editing teacher, manager</td></tr>
+<tr><td><code>local/aitransparency:viewdeclarations</code></td><td>View student AI declarations</td><td>Teacher, editing teacher, manager</td></tr>
+<tr><td><code>local/aitransparency:viewpollresults</code></td><td>View poll results and reply</td><td>Teacher, editing teacher, manager</td></tr>
+<tr><td><code>local/aitransparency:declare</code></td><td>Declare AI use</td><td>Student</td></tr>
+<tr><td><code>local/aitransparency:answerpoll</code></td><td>Answer the student voice poll</td><td>Student</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="wrapup">
+<header class="chead"><span class="cnum">Chapter 11</span><h2>Wrap-up</h2><span class="vt">Video chapter 6:41</span></header>
+
+<p>That is AI Transparency: teachers say it, students say it, and everyone gets a say. Clear on both sides.</p>
+<figure class="fig wide browser" id="fig-course_dark">
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Dark mode</span></div>
+    <div class="shot"><img src="img/course_dark.jpg" alt="Dark mode: Every screen follows Moodle™ 5.x dark mode." loading="lazy" decoding="async">
+      <button class="enlarge" type="button" data-src="img/course_dark.jpg" data-cap="Dark mode. Every screen follows Moodle™ 5.x dark mode." aria-label="Enlarge Dark mode">Enlarge</button></div>
+  </div>
+  <figcaption><strong>Dark mode.</strong> Every screen follows Moodle™ 5.x dark mode.</figcaption>
+</figure>
+<h3>Privacy, backup and data</h3>
+<ul>
+<li><strong>Privacy API.</strong> Declarations, AI use records and teacher replies are covered by export and delete. Poll answers have no user id. A separate table records only that a student voted, so each student votes once.</li>
+<li><strong>Backup and restore.</strong> Course backup, restore and activity duplicate keep each assessment's AI settings and replies, and, with user data, declarations and poll responses.</li>
+<li><strong>Clean removal.</strong> Uninstalling leaves no tables, settings, capabilities or tasks behind.</li>
+<li><strong>Accessibility.</strong> Built with Moodle Design System components, keyboard and screen-reader friendly, and checked with axe in light and dark mode.</li>
+</ul>
+<h3>Questions</h3>
+<details><summary>Does it detect AI-written work?</summary><p>No. Detectors are unreliable and unfair to students. AI Transparency makes the rules clear and asks students to declare their use, so the conversation starts from honesty.</p></details>
+<details><summary>Does it use AI or need AI credits?</summary><p>No. Every check is a fixed rule that runs in your own Moodle™. There are no AI calls and no credits.</p></details>
+<details><summary>Can we use our own AI levels instead of Permitted, Guided and Restricted?</summary><p>Yes. Rename the levels and wording with Moodle™'s language customisation. The default profile follows the University of Canberra guide.</p></details>
+<details><summary>Does it work in the Moodle™ app?</summary><p>The quiz pledge works in the app. Assignment declarations are made in the browser.</p></details>
+<details><summary>Will it change my assessment descriptions?</summary><p>Only if you choose to. The AI card leaves descriptions untouched. Added AI-smart wording and written statements sit between markers, so they can be updated or removed cleanly.</p></details>
+<details><summary>Which Moodle™ versions are supported?</summary><p>4.5 LTS to 5.3. The plugins are tested on 4.5 and 5.3 with PostgreSQL and MariaDB, and release-tested on 4.5, 5.2 and 5.3.</p></details>
+<h3>Changelog</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
+<tbody>
+<tr><td>1.0.0</td><td>26 Nov 2026</td><td>First stable release of all three plugins. Group-aware declarations page, faster loading on large courses, CSV identity fields, Moodle Design System styling on the plugin's form fields, and Behat tests.</td></tr>
+<tr><td>0.3.0</td><td>24 Nov 2026</td><td>Backup and restore, PDF in Download all submissions, quiz support and full Moodle Design System styling.</td></tr>
+<tr><td>0.2.0</td><td>24 Nov 2026</td><td>AI-smart assessment check.</td></tr>
+<tr><td>0.1.0</td><td>23 Nov 2026</td><td>Course AI page with Accept all, AI card, student declarations and anonymous poll.</td></tr>
+</tbody></table></div>
+
+</section>
+    <section class="gallery-sec" id="gallery">
+      <h2>Every screen</h2>
+      <div class="chips" role="group" aria-label="Filter screens by chapter"><button type="button" class="chip-f on" data-g="all">All</button><button type="button" class="chip-f" data-g="Install and set up">Install and set up</button><button type="button" class="chip-f" data-g="Check AI statements">Check AI statements</button><button type="button" class="chip-f" data-g="AI-smart check">AI-smart check</button><button type="button" class="chip-f" data-g="What students see">What students see</button><button type="button" class="chip-f" data-g="The AI use record">The AI use record</button><button type="button" class="chip-f" data-g="Reviewing declarations">Reviewing declarations</button><button type="button" class="chip-f" data-g="Student voice">Student voice</button><button type="button" class="chip-f" data-g="Quizzes">Quizzes</button><button type="button" class="chip-f" data-g="Settings">Settings</button><button type="button" class="chip-f" data-g="Wrap-up">Wrap-up</button></div>
+      <div class="gallery"><button type="button" class="g-item" data-g="Install and set up" data-src="img/site_settings.jpg" data-cap="Site settings. Site administration &gt; Plugins &gt; Local plugins &gt; AI transparency."><img src="img/site_settings-t.jpg" alt="Site settings" loading="lazy"><span>Site settings</span></button><button type="button" class="g-item" data-g="Check AI statements" data-src="img/check_before.jpg" data-cap="Course AI page. Every assessment in the course on one page, with a status for each and suggestions ready to accept."><img src="img/check_before-t.jpg" alt="Course AI page" loading="lazy"><span>Course AI page</span></button><button type="button" class="g-item" data-g="Check AI statements" data-src="img/check_table.jpg" data-cap="Inline level and disclosure. Set the student AI level and your own AI disclosure for each assessment without opening its settings."><img src="img/check_table-t.jpg" alt="Inline level and disclosure" loading="lazy"><span>Inline level and disclosure</span></button><button type="button" class="g-item" data-g="Check AI statements" data-src="img/check_after.jpg" data-cap="After Accept all. Suggestions are applied in one click. The amber bar keeps the last change, so Undo puts everything back."><img src="img/check_after-t.jpg" alt="After Accept all" loading="lazy"><span>After Accept all</span></button><button type="button" class="g-item" data-g="AI-smart check" data-src="img/smart_check.jpg" data-cap="AI-smart check. A score for the task, then a tick or cross for each design idea, with wording you can add in one click."><img src="img/smart_check-t.jpg" alt="AI-smart check" loading="lazy"><span>AI-smart check</span></button><button type="button" class="g-item" data-g="AI-smart check" data-src="img/smart_criteria.jpg" data-cap="Suggested wording. Each cross comes with student-facing wording that matches the assessment&#x27;s AI level. Add it, or mark it &quot;Not for this task&quot;."><img src="img/smart_criteria-t.jpg" alt="Suggested wording" loading="lazy"><span>Suggested wording</span></button><button type="button" class="g-item" data-g="What students see" data-src="img/student_card.jpg" data-cap="AI in this assessment. Students see what AI use is allowed and not allowed, and how their teacher used AI, before they start."><img src="img/student_card-t.jpg" alt="AI in this assessment" loading="lazy"><span>AI in this assessment</span></button><button type="button" class="g-item" data-g="What students see" data-src="img/student_phone.jpg" data-cap="On a phone. The card stacks into one column on small screens."><img src="img/student_phone-t.jpg" alt="On a phone" loading="lazy"><span>On a phone</span></button><button type="button" class="g-item" data-g="What students see" data-src="img/teacher_card.jpg" data-cap="The card teachers see. Teachers see the same card as students, plus links to declarations, poll results and the AI-smart check."><img src="img/teacher_card-t.jpg" alt="The card teachers see" loading="lazy"><span>The card teachers see</span></button><button type="button" class="g-item" data-g="The AI use record" data-src="img/record_form.jpg" data-cap="Declaring AI use. At submission, students choose &quot;No AI&quot; or add a short AI use record for each tool they used."><img src="img/record_form-t.jpg" alt="Declaring AI use" loading="lazy"><span>Declaring AI use</span></button><button type="button" class="g-item" data-g="The AI use record" data-src="img/record_form2.jpg" data-cap="One AI use record. Tool, stage of work, what it was used for, how much, where in the work, whether it was cited, and how it was checked."><img src="img/record_form2-t.jpg" alt="One AI use record" loading="lazy"><span>One AI use record</span></button><button type="button" class="g-item" data-g="Reviewing declarations" data-src="img/declarations.jpg" data-cap="AI declarations page. Every student in one list: who declared, who used no AI and whose use falls outside the rules."><img src="img/declarations-t.jpg" alt="AI declarations page" loading="lazy"><span>AI declarations page</span></button><button type="button" class="g-item" data-g="Reviewing declarations" data-src="img/declaration_detail.jpg" data-cap="A full declaration. The acknowledgement statement, each AI use, APA references and Learning Validation Conversation prompts."><img src="img/declaration_detail-t.jpg" alt="A full declaration" loading="lazy"><span>A full declaration</span></button><button type="button" class="g-item" data-g="Reviewing declarations" data-src="img/grading.jpg" data-cap="Grading table. The AI use declaration column sits beside each submission, so markers see it without opening anything."><img src="img/grading-t.jpg" alt="Grading table" loading="lazy"><span>Grading table</span></button><button type="button" class="g-item" data-g="Student voice" data-src="img/student_poll.jpg" data-cap="Have your say. An anonymous four-question poll on each assessment. Results show only after 5 responses."><img src="img/student_poll-t.jpg" alt="Have your say" loading="lazy"><span>Have your say</span></button><button type="button" class="g-item" data-g="Student voice" data-src="img/poll_results.jpg" data-cap="Student voice results. Answers as bars and tiles, and a reply box for &quot;You said, we did&quot;."><img src="img/poll_results-t.jpg" alt="Student voice results" loading="lazy"><span>Student voice results</span></button><button type="button" class="g-item" data-g="Student voice" data-src="img/student_response.jpg" data-cap="&quot;You said, we did&quot; on the card. Students see the teacher&#x27;s reply right on the assessment."><img src="img/student_response-t.jpg" alt="&quot;You said, we did&quot; on the card" loading="lazy"><span>&quot;You said, we did&quot; on the card</span></button><button type="button" class="g-item" data-g="Quizzes" data-src="img/quiz_pledge.jpg" data-cap="Quiz pledge. Before each attempt, students see the quiz&#x27;s AI rules and tick a pledge to follow them."><img src="img/quiz_pledge-t.jpg" alt="Quiz pledge" loading="lazy"><span>Quiz pledge</span></button><button type="button" class="g-item" data-g="Quizzes" data-src="img/quiz_declarations.jpg" data-cap="Quiz declarations. Quiz declarations use the same page and records as assignments."><img src="img/quiz_declarations-t.jpg" alt="Quiz declarations" loading="lazy"><span>Quiz declarations</span></button><button type="button" class="g-item" data-g="Settings" data-src="img/activity_settings.jpg" data-cap="Activity settings. The AI transparency section in each activity&#x27;s settings."><img src="img/activity_settings-t.jpg" alt="Activity settings" loading="lazy"><span>Activity settings</span></button><button type="button" class="g-item" data-g="Wrap-up" data-src="img/course_dark.jpg" data-cap="Dark mode. Every screen follows Moodle™ 5.x dark mode."><img src="img/course_dark-t.jpg" alt="Dark mode" loading="lazy"><span>Dark mode</span></button></div>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">
+  <p>AI Transparency for Moodle&trade; by LMS Labs (LMS Hosting Services). Free software under the GNU GPL v3 or later. Chapters follow the full tutorial video. Screens are from Moodle&trade; 5.3 with a demo course; Kestrel Ridge Training and its people are fictional.</p>
+  <p>Moodle&trade; is a registered trademark of Moodle Pty Ltd. LMS Labs is not affiliated with or endorsed by Moodle Pty Ltd.</p>
+</div></footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button type="button" id="lbclose">Close</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
+  var last = null;
+  function open(src, text, from) { img.src = src; img.alt = text; cap.textContent = text; lb.hidden = false; last = from; document.getElementById('lbclose').focus(); }
+  function close() { lb.hidden = true; img.src = ''; if (last) last.focus(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.enlarge, .g-item');
+    if (b) { open(b.getAttribute('data-src'), b.getAttribute('data-cap'), b); return; }
+    if (e.target === lb || e.target.id === 'lbclose') close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+
+  // Gallery filter.
+  var chips = document.querySelectorAll('.chip-f');
+  chips.forEach(function (c) { c.addEventListener('click', function () {
+    chips.forEach(function (x) { x.classList.toggle('on', x === c); });
+    var g = c.getAttribute('data-g');
+    document.querySelectorAll('.g-item').forEach(function (it) { it.hidden = !(g === 'all' || it.getAttribute('data-g') === g); });
+  }); });
+
+  // Search: hide chapters that do not match.
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase();
+    document.querySelectorAll('.chapter').forEach(function (s) {
+      var hit = !v || s.textContent.toLowerCase().indexOf(v) !== -1;
+      s.classList.toggle('hidden-by-search', !hit);
+      var a = document.querySelector('nav.rail a[href="#' + s.id + '"]');
+      if (a) a.style.opacity = hit ? '' : '.35';
+    });
+  });
+
+  // Highlight the chapter in view.
+  var links = {};
+  document.querySelectorAll('#nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting && links[en.target.id]) {
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === en.target.id); });
+      } });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.chapter').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in AI Transparency does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a problem. Please don't include student names, emails or other personal data.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - local_aitransparency (course AI page, AI card, AI-smart check, poll)
+        - assignsubmission_aideclaration (assignment declarations, PDF)
+        - quizaccess_aideclaration (quiz pledge)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin release and Moodle version, from Site administration > Plugins > Plugins overview and Notifications.
+      placeholder: "AI Transparency 1.0.0 on Moodle 4.5.16, PostgreSQL 16, PHP 8.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a course, then More > AI transparency
+        2. Select Accept all suggestions
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Error messages or debugging output
+      description: With Site administration > Development > Debugging set to DEVELOPER, paste any error shown. Remove personal data first.
+      render: text

@@ -34,14 +34,26 @@ class backup_local_aitransparency_plugin extends backup_local_plugin {
         $wrapper = new backup_nested_element($this->get_recommended_name());
         $plugin->add_child($wrapper);
 
-        $setting = new backup_nested_element('aitp_setting', ['id'], ['level', 'allowed', 'markingmode', 'declrequired',
-            'evidencerequired', 'pollenabled', 'displaymode', 'timecreated', 'timemodified']);
+        $setting = new backup_nested_element(
+            'aitp_setting',
+            ['id'],
+            ['level', 'allowed', 'markingmode', 'declrequired',
+            'evidencerequired', 'pollenabled', 'displaymode', 'timecreated', 'timemodified']
+        );
         $decls = new backup_nested_element('aitp_decls');
-        $decl = new backup_nested_element('aitp_decl', ['id'], ['userid', 'role', 'itemtype', 'itemid', 'usedai',
-            'contribution', 'confirmed', 'levelsnapshot', 'status', 'flagged', 'timecreated', 'timemodified']);
+        $decl = new backup_nested_element(
+            'aitp_decl',
+            ['id'],
+            ['userid', 'role', 'itemtype', 'itemid', 'usedai',
+            'contribution', 'confirmed', 'levelsnapshot', 'status', 'flagged', 'timecreated', 'timemodified']
+        );
         $uses = new backup_nested_element('aitp_uses');
-        $use = new backup_nested_element('aitp_use', ['id'], ['tool', 'toolother', 'stage', 'purposes', 'extent',
-            'location', 'cited', 'checks', 'evidence', 'evidenceurl', 'withinrules', 'sortorder']);
+        $use = new backup_nested_element(
+            'aitp_use',
+            ['id'],
+            ['tool', 'toolother', 'stage', 'purposes', 'extent',
+            'location', 'cited', 'checks', 'evidence', 'evidenceurl', 'withinrules', 'sortorder']
+        );
         $answers = new backup_nested_element('aitp_pollanswers');
         $answer = new backup_nested_element('aitp_pollans', ['id'], ['answers', 'timecreated']);
         $votes = new backup_nested_element('aitp_pollvotes');

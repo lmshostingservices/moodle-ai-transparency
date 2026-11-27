@@ -259,8 +259,12 @@ class scanner {
         global $DB;
         $batchid = manager::new_batchid();
         $count = 0;
-        $suggs = $DB->get_records('local_aitransparency_sugg', ['courseid' => $courseid, 'status' => 'open',
-            'needschoice' => 0], 'id ASC');
+        $suggs = $DB->get_records(
+            'local_aitransparency_sugg',
+            ['courseid' => $courseid, 'status' => 'open',
+            'needschoice' => 0],
+            'id ASC'
+        );
         foreach ($suggs as $sugg) {
             if (self::accept($sugg, $batchid)) {
                 $count++;

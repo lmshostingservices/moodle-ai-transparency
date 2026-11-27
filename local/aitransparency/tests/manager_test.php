@@ -39,12 +39,21 @@ final class manager_test extends \advanced_testcase {
         $course = $gen->create_course();
         $teacher = $gen->create_and_enrol($course, 'editingteacher');
         $student = $gen->create_and_enrol($course, 'student');
-        $missing = $gen->create_module('assign', ['course' => $course->id, 'name' => 'Reflective blog',
-            'intro' => '<p>Write a 1,000 word blog.</p>']);
-        $unclear = $gen->create_module('assign', ['course' => $course->id, 'name' => 'Quiz prep',
-            'intro' => '<p>You must not use ChatGPT for this task.</p>']);
-        $conflict = $gen->create_module('assign', ['course' => $course->id, 'name' => 'Presentation',
-            'intro' => '<p>GenAI use is Permitted for images. GenAI is Restricted for writing.</p>']);
+        $missing = $gen->create_module(
+            'assign',
+            ['course' => $course->id, 'name' => 'Reflective blog',
+            'intro' => '<p>Write a 1,000 word blog.</p>']
+        );
+        $unclear = $gen->create_module(
+            'assign',
+            ['course' => $course->id, 'name' => 'Quiz prep',
+            'intro' => '<p>You must not use ChatGPT for this task.</p>']
+        );
+        $conflict = $gen->create_module(
+            'assign',
+            ['course' => $course->id, 'name' => 'Presentation',
+            'intro' => '<p>GenAI use is Permitted for images. GenAI is Restricted for writing.</p>']
+        );
         return [$course, $teacher, $student, $missing, $unclear, $conflict];
     }
 
@@ -131,8 +140,12 @@ final class manager_test extends \advanced_testcase {
         $this->resetAfterTest();
         [$course, $teacher, $student, $missing] = $this->setup_course();
         $this->setUser($teacher);
-        manager::save_setting($course->id, $missing->cmid, ['level' => 'guided',
-            'allowed' => ['brainstorm', 'structure']]);
+        manager::save_setting(
+            $course->id,
+            $missing->cmid,
+            ['level' => 'guided',
+            'allowed' => ['brainstorm', 'structure']]
+        );
         $uses = [
             ['tool' => 'grok', 'stage' => 'planning', 'purposes' => ['brainstorm'], 'extent' => 1],
             ['tool' => 'grammarly', 'stage' => 'revising', 'purposes' => ['editwriting'], 'extent' => 2, 'cited' => 1,
@@ -218,8 +231,8 @@ final class manager_test extends \advanced_testcase {
         [$course, $teacher, $student, $missing] = $this->setup_course();
         $this->setUser($teacher);
         manager::save_setting($course->id, $missing->cmid, ['level' => 'restricted']);
-        $this->assertTrue(manager::record_vote($missing->cmid, $student->id, ['level' => 'toostrict', 'clear' => 'clear',
-            'comfortcreate' => 4, 'want' => ['translate', 'nonsense']]));
+        $vote = ['level' => 'toostrict', 'clear' => 'clear', 'comfortcreate' => 4, 'want' => ['translate', 'nonsense']];
+        $this->assertTrue(manager::record_vote($missing->cmid, $student->id, $vote));
         $this->assertFalse(manager::record_vote($missing->cmid, $student->id, ['level' => 'aboutright']));
         $ans = $DB->get_records('local_aitransparency_pollans', ['cmid' => $missing->cmid]);
         $this->assertCount(1, $ans);

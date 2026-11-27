@@ -68,22 +68,33 @@ if ($download === 'csv') {
     $csv = new csv_export_writer();
     $csv->set_filename(clean_filename($cm->get_formatted_name() . '-ai-declarations'));
     $identityheads = array_map(fn($f) => \core_user\fields::get_display_name($f), $identityfields);
-    $csv->add_data(array_merge(['Student'], $identityheads, ['Declared', 'Used AI', 'Tool', 'Stage', 'Purposes', 'Extent', 'Where',
-        'Cited', 'Checks', 'Within rules', 'Own work']));
+    $columns = ['Declared', 'Used AI', 'Tool', 'Stage', 'Purposes', 'Extent', 'Where', 'Cited', 'Checks',
+        'Within rules', 'Own work'];
+    $csv->add_data(array_merge(['Student'], $identityheads, $columns));
     foreach ($students as $u) {
         $d = $decls[$u->id] ?? null;
         $identity = array_map(fn($f) => (string)($u->$f ?? ''), $identityfields);
-        $base = array_merge([fullname($u)], $identity, [$d ? userdate($d->timemodified, '%Y-%m-%d %H:%M') : '',
-            $d ? ($d->usedai ? 'yes' : 'no') : '']);
+        $declared = $d ? userdate($d->timemodified, '%Y-%m-%d %H:%M') : '';
+        $usedai = $d ? ($d->usedai ? 'yes' : 'no') : '';
+        $base = array_merge([fullname($u)], $identity, [$declared, $usedai]);
         $own = $d ? implode('; ', $d->contribution) : '';
         if (!$d || !$d->uses) {
             $csv->add_data(array_merge($base, ['', '', '', '', '', '', '', '', $own]));
             continue;
         }
         foreach ($d->uses as $x) {
-            $csv->add_data(array_merge($base, [vocab::tool_name($x->tool, $x->toolother), $x->stage,
-                implode('; ', $x->purposes), $x->extent, $x->location, $x->cited ? 'yes' : 'no',
-                implode('; ', $x->checks), $x->withinrules ? 'yes' : 'no', $own]));
+            $row = [
+                vocab::tool_name($x->tool, $x->toolother),
+                $x->stage,
+                implode('; ', $x->purposes),
+                $x->extent,
+                $x->location,
+                $x->cited ? 'yes' : 'no',
+                implode('; ', $x->checks),
+                $x->withinrules ? 'yes' : 'no',
+                $own,
+            ];
+            $csv->add_data(array_merge($base, $row));
         }
     }
     $csv->download_file();
