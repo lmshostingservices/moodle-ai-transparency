@@ -17,7 +17,7 @@ The source and tracker links work for reviewers only once the repository is publ
 
 **Name:** AI Transparency for Moodle™
 
-**Component:** local_aitransparency · **Release:** 1.0.0 (2026112602) · **Maturity:** Stable · **Supports:** Moodle™ 4.5 to 5.3
+**Component:** local_aitransparency · **Release:** 1.0.0 (2026112700) · **Maturity:** Stable · **Supports:** Moodle™ 4.5 to 5.3
 
 **Short description**
 

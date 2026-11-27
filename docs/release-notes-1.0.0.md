@@ -4,7 +4,7 @@ First stable release of AI Transparency for Moodle™: two-way AI transparency f
 
 | Plugin | Release | Version | Install into |
 |---|---|---|---|
-| `local_aitransparency` | 1.0.0 | 2026112602 | `local/aitransparency` |
+| `local_aitransparency` | 1.0.0 | 2026112700 | `local/aitransparency` |
 | `assignsubmission_aideclaration` | 1.0.0 | 2026112600 | `mod/assign/submission/aideclaration` |
 | `quizaccess_aideclaration` | 1.0.0 | 2026112600 | `mod/quiz/accessrule/aideclaration` |
 
