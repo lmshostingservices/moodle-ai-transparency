@@ -1,6 +1,6 @@
 # AI Transparency for Moodle™: documentation
 
-Version 1.0.0. The chapters follow the full tutorial video. A visual version of this guide with enlargeable screenshots is in `docs/site/index.html`.
+Version 1.0.1. The chapters follow the full tutorial video. A visual version of this guide with enlargeable screenshots is in `docs/site/index.html`.
 
 <img src="img/lmslabs-logo.png" width="240" alt="LMS Labs by LMS Hosting Services" />
 
